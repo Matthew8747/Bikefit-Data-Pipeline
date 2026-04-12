@@ -1,0 +1,27 @@
+# Core data / numerics
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+
+# Statistics
+pingouin>=0.5.4        # Wilcoxon, Mann-Whitney, effect sizes, normality tests
+statsmodels>=0.14      # OLS, mixed models, multiple-comparison correction
+
+# Machine learning / signal processing
+scikit-learn>=1.3      # StandardScaler, PCA (used in preprocessing)
+
+# Plotting
+matplotlib>=3.7
+seaborn>=0.13
+
+# Data I/O
+openpyxl>=3.1          # .xlsx reading (COSMED, demographics, Borg)
+lxml>=4.9              # XML parsing (COSMED export)
+
+# Notebooks
+jupyter>=1.0
+ipykernel>=6.0
+nbformat>=5.7
+
+# Signal processing (EMG, IMU filters)
+# scipy already covers Butterworth — no extra dep needed

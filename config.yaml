@@ -1,0 +1,68 @@
+# Sensor configuration — bike fitting dissertation study
+# Adapted from Hugo's config (hugos/config.yaml).
+# Add per-participant overrides below when a sensor was placed differently.
+
+mappings:
+  trigno:
+    # Reported IDs from the Delsys Trigno platform (not sticker IDs — they differ).
+    # Add per-participant overrides under 'overrides: participant-N: "session N": ...'
+    overrides: {}
+    defaults:
+      "1":
+        key: "left_quad_outer"
+      "18":
+        key: "right_quad_outer"
+      "9":
+        key: "right_glute"
+      "2":
+        key: "left_hamstring"
+      "7":
+        key: "right_hamstring"
+      "17":
+        key: "left_calf"
+      "8":
+        key: "right_calf"
+      "16":
+        key: "left_lat"
+      "10":
+        key: "right_lat"
+      "11":
+        key: "left_quad_inner"
+      "12":
+        key: "right_quad_inner"
+      "13":
+        key: "left_shin"
+      "14":
+        key: "right_shin"
+      "15":
+        key: "right_lower_back"
+      "0":
+        key: "left_lower_back"
+
+  moxy:
+    # Device MAC (last 4 digits) → anatomical location.
+    # Add per-participant overrides when a Moxy was moved between sessions.
+    defaults:
+      "8383":
+        key: "left_quad_outer"
+      "8386":
+        key: "right_quad_outer"
+      "9244":
+        key: "left_glute"
+      "9245":
+        key: "right_glute"
+      "9246":
+        key: "left_hamstring"
+      "9247":
+        key: "right_hamstring"
+      "9248":
+        key: "left_calf"
+      "9249":
+        key: "right_calf"
+    overrides: {}
+    # Example override — uncomment and fill when needed:
+    # overrides:
+    #   participant-15:
+    #     "session 3":
+    #       "8384":
+    #         key: "left_glute"

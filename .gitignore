@@ -2,7 +2,7 @@
 site-data/
 cosmed/
 demo/
-mo-cap/*.json
+mo-cap/
 
 # Keep timing TSVs (small, no PII)
 !mo-cap/*.tsv

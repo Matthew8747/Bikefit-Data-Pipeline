@@ -24,6 +24,7 @@ pyyaml>=6.0            # config.yaml loading
 jupyter>=1.0
 ipykernel>=6.0
 nbformat>=5.7
+nbconvert>=7.0
 
 # Signal processing (EMG, IMU filters)
 # scipy already covers Butterworth — no extra dep needed

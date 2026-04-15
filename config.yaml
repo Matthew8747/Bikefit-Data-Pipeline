@@ -43,6 +43,8 @@ mappings:
     # Device MAC (last 4 digits) → anatomical location.
     # Add per-participant overrides when a Moxy was moved between sessions.
     defaults:
+      "1111":
+        key: "left_quad_outer"   # seen in participant-15; verify other participants
       "8383":
         key: "left_quad_outer"
       "8386":

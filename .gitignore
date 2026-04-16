@@ -1,7 +1,6 @@
 # ── Raw data (too large / participant-identifiable) ──────────────────────────
 site-data/
 cosmed/
-demo/
 mo-cap/
 
 # Keep timing TSVs (small, no PII)

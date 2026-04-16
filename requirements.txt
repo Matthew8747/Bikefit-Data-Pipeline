@@ -22,6 +22,7 @@ pyyaml>=6.0            # config.yaml loading
 
 # Notebooks
 jupyter>=1.0
+ipython>=8.0           # IPython.display (Image, HTML) used in 08_report.ipynb
 ipykernel>=6.0
 nbformat>=5.7
 nbconvert>=7.0

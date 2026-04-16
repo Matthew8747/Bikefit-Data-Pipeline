@@ -43,6 +43,7 @@ $NB_DIR    = Join-Path $ROOT "notebooks"
 $REQ_FILE  = Join-Path $ROOT "requirements.txt"
 
 # -- All notebooks in execution order -----------------------------------------
+# 08_report is handled separately after 01-07 complete (two-step: execute then export)
 $ALL_NOTEBOOKS = [ordered]@{
     1 = "01_demographics.ipynb"
     2 = "02_borg_rpe.ipynb"
@@ -51,6 +52,7 @@ $ALL_NOTEBOOKS = [ordered]@{
     5 = "05_site_data.ipynb"
     6 = "06_gender_analysis.ipynb"
     7 = "07_feature_fusion_ml.ipynb"
+    8 = "08_report.ipynb"
 }
 
 # -- Filter to requested notebooks --------------------------------------------
@@ -117,7 +119,7 @@ foreach ($entry in $RUN.GetEnumerator()) {
 
     Write-Host ""
     Write-Host "------------------------------------------------" -ForegroundColor DarkGray
-    Write-Host "  [$($entry.Key)/7] $nb_name" -ForegroundColor White
+    Write-Host "  [$($entry.Key)/8] $nb_name" -ForegroundColor White
     Write-Host "------------------------------------------------" -ForegroundColor DarkGray
 
     $nb_start = Get-Date
@@ -138,6 +140,22 @@ foreach ($entry in $RUN.GetEnumerator()) {
     if ($LASTEXITCODE -eq 0) {
         Write-Ok "Done in $nb_time -- $nb_name"
         $results += [pscustomobject]@{ Notebook=$nb_name; Status="OK"; Duration=$nb_time }
+
+        # After NB08 executes successfully, export to HTML (no-input = hide code cells)
+        if ($nb_name -eq "08_report.ipynb") {
+            Write-Host "    Exporting report to HTML ..." -ForegroundColor DarkGray
+            jupyter nbconvert `
+                --to html `
+                --no-input `
+                --output "analysis_report" `
+                --output-dir (Join-Path $ROOT "processed") `
+                "$nb_path"
+            if ($LASTEXITCODE -eq 0) {
+                Write-Ok "Report exported --> processed/analysis_report.html"
+            } else {
+                Write-Warn "HTML export failed (notebook outputs are still saved in-place)"
+            }
+        }
     } else {
         Write-Fail "FAILED after $nb_time -- $nb_name"
         $results += [pscustomobject]@{ Notebook=$nb_name; Status="FAILED"; Duration=$nb_time }

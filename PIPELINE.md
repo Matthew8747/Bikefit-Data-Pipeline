@@ -24,9 +24,8 @@ The primary research question is whether males and females respond differently t
 ├── processed/          all pipeline outputs (regenerated; excluded from git)
 │
 ├── config.yaml         sensor-to-location mappings (Trigno IDs, Moxy MACs)
-├── loading.py          streaming JSON loader for site-data files
-├── preprocessing.py    signal conditioning pipeline
-├── mocap.py            joint angle computation and crank cycle extraction
+├── requirements.txt    pinned Python dependencies
+├── run_notebooks.ps1   PowerShell: create venv, install deps, run all notebooks in order
 │
 └── notebooks/
     ├── 01_demographics.ipynb
@@ -138,88 +137,68 @@ These are timing-only exports with no marker data (`NO_OF_MARKERS = 0`). Each fi
 
 ---
 
-## Step 5 — Site data / custom platform (`05_site_data.ipynb` + `loading.py` + `preprocessing.py`)
+## Step 5 — Site data / custom platform (`05_site_data.ipynb`)
 
 **Source:** `site-data/participant-N-session-N.json` (~1.3 GB each, ~90 files)  
-**Outputs:** `site_timeseries_pN_sN.pkl`, `site_metadata.csv`, per-modality summary CSVs, pressure `.npy` arrays
+**Outputs:** `site_metadata.csv`, `emg_summary.csv`, `moxy_summary.csv`, `bike_summary.csv`, `pressure_means.csv`
 
 This is the most technically complex part of the pipeline. The custom platform streams data from fourteen sensor types simultaneously into a single JSON file.
 
 ### JSON structure
 
-The file has a flat header with session metadata (trial ID, session ID, username, date, duration, bike adjustments, sensor placement lists) followed by a `sensorData` field. `sensorData` is an array-of-arrays: the outer array has one element per sensor type, and each inner array holds all packets for that sensor type. Each packet has at minimum a `sensor_type` integer and a `timestamp` in Unix milliseconds.
+The file has a flat header with session metadata (trial ID, session ID, username, date, duration, bike adjustments, sensor placement lists) followed by a `sensorData` field. `sensorData` is an array-of-arrays: the outer array groups packets by sensor type, and each inner array holds all packets for that type. Each packet has at minimum a `sensor_type` integer and a `timestamp` in Unix milliseconds.
 
 ### Sensor type reference
 
 | Code | Sensor | Key fields |
 |------|--------|-----------|
-| 1 | Pressure — saddle | `sensor_data` (20×20 array) |
+| 1 | Pressure — saddle | `sensor_data` (20×20 matrix) |
 | 2 | Strain — seatpost | `strain_0`, `strain_1`, `strain_2` |
-| 3 | Pressure — left foot | `sensor_data` |
-| 4 | Pressure — right foot | `sensor_data` |
-| 5 | Pressure — handlebar | `sensor_data` (5×5 array) |
-| 6 | Bike (ANT+ ERG) | `Power`, `Torque`, `Crank Revolutions`, `Crank Time` |
-| 8 | Heart rate | `Heart Rate` |
+| 3 | Pressure — left foot | `sensor_data` (20×20 matrix) |
+| 4 | Pressure — right foot | `sensor_data` (20×20 matrix) |
+| 5 | Pressure — handlebar | `sensor_data` (20×20 matrix) |
+| 6 | Bike (ANT+ ERG) | `Power` (W), `RPM`, `Torque` (cumulative), `Crank Revolutions`, `Crank Time` |
+| 8 | Heart rate | `Heart Rate` (bpm) |
 | 9 | Strain — handlebar | `strain_0`, `strain_1`, `strain_2` |
-| 10 | Trigno EMG+IMU | `data[sensor_id][EMG 1/ACC X/Y/Z/GYRO X/Y/Z]` |
-| 11 | Moxy NIRS | `total_hgb_concentration`, `current_saturated_hgb_percent`, `device_mac` |
+| 10 | Trigno EMG+IMU | `data[sensor_id][EMG 1 / ACC X/Y/Z / GYRO X/Y/Z]` @ 1259 Hz |
+| 11 | Moxy NIRS | `total_hgb_concentration` (tHb), `current_saturated_hgb_percent` (SmO₂) |
+| 13 | Pedal | `Balance` (% left), `Power` (W) |
 | 14 | Respiration belt | `sensor_0`, `sensor_1` |
 
-### Memory challenge
+### Streaming approach
 
-The files are approximately 1.3 GB each. Loading them with `json.load()` requires approximately 8 GB of RAM per file and takes 60+ seconds. With ~90 files to process this is not feasible. The entire `loading.py` module uses **ijson** to stream the file, yielding one packet at a time from disk without building the full structure in memory.
+The files are approximately 1.3 GB each. Loading with `json.load()` would require ~8 GB RAM per file. The notebook uses `ijson.items(f, 'sensorData.item.item')` to stream packets one at a time, dispatching each to the appropriate collector based on `sensor_type` — **one pass per file** for all sensor types simultaneously. This mirrors the approach used in the collaborator's v2 codebase and is approximately 11× faster than the earlier approach of making a separate pass per sensor type.
 
-### `loading.py` — public API
+### Per-sensor processing
 
-**`get_trial_meta()`** — reads only the JSON header by stopping the ijson parser when the `sensorData` array begins. Completes in approximately 0.04 seconds regardless of file size. Returns a `TrialMeta` dataclass containing trial ID, session ID, username, date, duration, bike adjustment dict, Trigno sensor placement list, and Moxy MAC placement list.
-
-**`scan_trial_metadata()`** — reads the outer `sensorData` array (one element per sensor type) and records the packet count for each type without parsing individual packet payloads in detail. Takes approximately 65–76 seconds per 1.3 GB file (IO-bound at the `yajl2_c` ijson backend speed, not a code inefficiency).
-
-**`load_trial()`** — streams the full `sensorData`, routes each packet to the appropriate remapper by sensor type, expands Trigno multi-sample packets, and returns a preprocessed 1 ms timeseries DataFrame. Pressure maps are deliberately excluded.
-
-**`load_pressure_maps()`** — streams only pressure-type packets and returns `(timestamps, frames)` arrays where `frames` is shape `(n_packets, H, W)`.
-
-### Per-sensor remapping
+**Metadata (§1–2)**  
+A separate fast pass reads only the JSON header (stops before `sensorData`) to collect session-level metadata: trial ID, duration, `bikeAdjustments`, `trignoPositions`, `moxyPositions`, and user fields. Stored in `site_metadata.csv`.
 
 **Bike (type 6)**  
-The ANT+ ERG reports `Power` (watts, directly usable), `Crank Revolutions` (a cumulative encoder counter, not counts per revolution), `Crank Time` (a proprietary counter incrementing at ~0.000488 units per event, not seconds per revolution), and `Torque` (a cumulative proprietary counter, not instantaneous Nm). A critical finding from examining consecutive packets was that no `RPM` field exists in the JSON, contrary to what earlier code assumed. Power is stored directly; all other raw counters are stored for downstream processing.
+`Power` (W) filtered to 0–1500 W; `RPM` filtered to 0–200 RPM. Last-5-minute means saved to `bike_summary.csv`.
 
-**Cadence derivation**  
-Because the bike reports no direct cadence, `preprocessing.py` derives it from the `Crank Revolutions` counter delta. Consecutive non-zero counter values are differenced; zero values are treated as glitch packets and set to NaN. The encoder count per second is scaled so that the median rate maps to 90 RPM (typical FTP trial cadence). Values outside 20–200 RPM are clipped to NaN. This is an empirical normalisation pending formal calibration of the encoder counts-per-revolution for the specific trainer model used.
+**Heart rate (type 8)**  
+`Heart Rate` filtered to 30–220 bpm. Last-5-minute mean included in `bike_summary.csv`.
 
-**Trigno EMG+IMU (type 10)**  
-Each packet carries a `data` dict keyed by sensor ID. Each sensor contains up to seven channels: EMG 1 (34 samples/packet at ~1259 Hz), ACC X/Y/Z (8 samples/packet at ~296 Hz), GYRO X/Y/Z (20 samples/packet at ~740 Hz). The different sample counts per channel require separate per-channel timestamp interpolation — all seven channels cannot share the same time grid because they have different sampling rates. `_expand_trigno()` groups channels by sample count, constructs a separate linear time grid for each group within the inter-packet interval, and produces one row per sample per channel.
+**Pedal (type 13)**  
+`Balance` is % left-side power. Asymmetry index = `|Balance − 50| × 2` (0 = perfect symmetry). Last-5-minute means saved to `bike_summary.csv`.
 
 **Moxy (type 11)**  
-Each packet identifies the sensor by a device MAC address. `_moxy_location()` resolves the MAC to an anatomical location using `config.yaml` defaults and per-participant overrides. The two output channels are `total_hgb_concentration` (tHb) and `current_saturated_hgb_percent` (SmO₂). Unknown MACs are silently skipped at load time.
+Each packet identifies the sensor by a device MAC address. The last 4 hex digits of the MAC are looked up in `config.yaml` → `mappings.moxy.defaults` (with per-participant overrides) to resolve anatomical location. The two output channels are `total_hgb_concentration` (tHb, g/dL) and `current_saturated_hgb_percent` (SmO₂, %). Last-5-minute means per location saved to `moxy_summary.csv` as columns `last5min_{loc}_saturated` and `last5min_{loc}_total_hgb`.
 
-**Trigno location mapping**  
-`_trigno_location()` resolves numeric sensor IDs (as assigned by the Delsys platform) to anatomical location keys via `config.yaml`. Default mappings are defined for IDs 0–18. Per-participant overrides can be added under `mappings.trigno.overrides` when a sensor was repositioned between sessions.
+**Trigno EMG (type 10)**  
+Each packet carries a `data` dict keyed by sensor ID. Only the `EMG 1` channel is retained during streaming; ACC and GYRO channels are discarded immediately to bound memory. Sensor IDs are looked up in `config.yaml` → `mappings.trigno.defaults` (zero-padding stripped: `"01"` → `"1"`).
+
+A rolling 6-minute deque keeps only the most recent packets; at the end of the pass, packets from the last 5 minutes are concatenated per muscle and processed through the EMG envelope pipeline:
+1. Z-score (removes DC offset and inter-electrode gain differences)
+2. 4th-order zero-phase Butterworth high-pass at 5 Hz (removes pedalling-frequency motion artefacts)
+3. Full-wave rectification
+4. 4th-order zero-phase Butterworth low-pass at 20 Hz (smooth linear envelope)
+
+Amplitude is not min-max normalised so cross-session and cross-muscle recruitment ratios remain comparable. Last-5-minute mean envelopes saved to `emg_summary.csv` as columns `last5min_{loc}_emg`.
 
 **Pressure (types 1, 3, 4, 5)**  
-Saddle pressure is a 20×20 array per packet; handlebar is 5×5. These cannot be stored in a timeseries DataFrame that will be resampled with `.mean()` — numpy arrays in cells break the resample operation. They are routed to a separate `_PRESSURE_TYPES` dict during streaming and returned only via `load_pressure_maps()`.
-
-### `preprocessing.py` — signal conditioning
-
-Applied automatically by `load_trial()` unless `preprocess=False`.
-
-1. **Timestamp validation** — `timestamp` column coerced to numeric; converted to datetime with `unit="ms"`. Rows before 2000-01-01 are dropped (sensor initialisation artefacts with invalid timestamps near zero or epoch).
-
-2. **Power range filter** — `bike_power` values ≤ 0 or ≥ 1500 W set to NaN using explicit boolean masks. An earlier version returned `None` from a `.apply()` function, which does not create NaN in a DataFrame; fixed to direct boolean mask assignment.
-
-3. **Cadence derivation** — as described above under bike remapping.
-
-4. **Power spike clip** — `bike_power` values above the 99.7th percentile clipped to NaN (removes isolated sensor spikes without distorting the distribution).
-
-5. **EMG envelope** — applied to every column matching the regex `.+_emg$`. Pipeline: z-score (removes DC offset and inter-electrode gain differences) → 4th-order zero-phase Butterworth high-pass at 5 Hz (removes pedalling-frequency motion artefacts at ~1.5 Hz and harmonics) → full-wave rectification → 4th-order zero-phase Butterworth low-pass at 20 Hz (extracts smooth linear envelope). Amplitude is deliberately not min-max normalised so that cross-session and cross-muscle recruitment ratios remain comparable.
-
-6. **Resample to 1 ms grid** — rows sorted by datetime before resampling because Trigno packets interleave with other sensor packets in temporal order. `resample("1ms").mean(numeric_only=True)` aligns all sensors to a common timeline. `interpolate(method="linear", limit=100)` fills gaps up to 100 ms; gaps larger than 100 ms remain NaN, preserving the information that a sensor was absent during that period rather than bridging it with fictitious data.
-
-7. **Crank angle estimation** — if the right quad outer IMU columns are present, `estimate_crank_angles()` estimates crank position from accelerometer pitch angle and gyroscope zero-crossings. Right crank angle output as 0–360°; left is `(right + 180) % 360`. Only cycles within the 40–150 RPM physiological range are used.
-
-### Verification
-
-End-to-end tested on `participant-15-session-3.json`. Output values checked against physiological expectations: median power 224 W (consistent with a ~70% FTP trial), derived cadence median 87 RPM, heart rate mean 163 bpm / max 172 bpm, Moxy SmO₂ range 43–84%.
+Each packet's 20×20 matrix is accumulated into a running mean during the single pass. The time-averaged pressure map (400 values) per location per participant/session is saved to `pressure_means.csv`. A visualisation cell reshapes each row back to 20×20 for heat-map display.
 
 ---
 
@@ -322,7 +301,7 @@ A `RandomForestClassifier` (500 trees, class-weight balanced) is trained separat
 
 ### `config.yaml`
 
-Maps Trigno sensor IDs (0–18) to anatomical location keys (left/right quad outer, hamstring, glute, calf, lat, quad inner, shin, lower back) and Moxy MAC addresses (last four digits) to locations. Per-participant, per-session overrides can be added when a sensor was moved between sessions. This file is the single source of truth for sensor placement and is read once at module import time by `loading.py`.
+Maps Trigno sensor IDs (0–18) to anatomical location keys (left/right quad outer, hamstring, glute, calf, lat, quad inner, shin, lower back) and Moxy MAC addresses (last four digits) to locations. Per-participant, per-session overrides can be added when a sensor was moved between sessions. This file is the single source of truth for sensor placement and is loaded once at the top of `05_site_data.ipynb`.
 
 ### `.gitignore`
 
@@ -330,9 +309,11 @@ Excludes all raw data directories (`site-data/`, `cosmed/`, `demo/`, `mo-cap/*.j
 
 ### `requirements.txt`
 
-Pins minimum versions for: `numpy`, `pandas`, `scipy`, `pingouin` (Wilcoxon, Mann-Whitney, effect sizes, normality tests), `statsmodels` (OLS, ANOVA, multiple-comparison correction), `scikit-learn` (StandardScaler, PCA, RandomForest, imputation), `matplotlib`, `seaborn`, `openpyxl` (XLSX reading), `lxml` (XML parsing for COSMED), `jupyter`, `ipykernel`, `nbformat`.
+Pins minimum versions for: `numpy`, `pandas`, `scipy`, `pingouin` (Wilcoxon, Mann-Whitney, effect sizes, normality tests), `statsmodels` (OLS, ANOVA, multiple-comparison correction), `scikit-learn` (StandardScaler, PCA, RandomForest, imputation), `matplotlib`, `seaborn`, `openpyxl` (XLSX reading), `lxml` (XML parsing for COSMED), `ijson` (streaming JSON for site-data), `pyyaml` (config.yaml loading), `jupyter`, `ipykernel`, `nbformat`, `nbconvert`.
 
-> `ijson` is used throughout `loading.py` but is not yet listed in `requirements.txt`. Add `ijson>=2.6`.
+### `run_notebooks.ps1`
+
+PowerShell script that automates the full pipeline: creates (or reuses) a `.venv` virtual environment, installs `requirements.txt`, registers a Jupyter kernel named `DissData (venv)` so VS Code shows the correct environment, then executes each notebook in order via `jupyter nbconvert --execute --inplace`. Outputs are saved in-place so the notebooks contain results when opened. Accepts `-Notebooks "5,6"` to run a subset and `-SkipInstall` to skip pip when the environment is already current.
 
 ---
 
@@ -342,10 +323,9 @@ Pins minimum versions for: `numpy`, `pandas`, `scipy`, `pingouin` (Wilcoxon, Man
 |------|--------|
 | Theia3D JSON files not yet generated | Notebook 04 is ready; awaiting upload to `mo-cap/` |
 | Cadence normalisation is empirical (scaled to 90 RPM median) | Needs encoder counts-per-revolution for the specific trainer model |
-| `bike_torque_raw` in proprietary cumulative units | Needs strain gauge calibration coefficients → `calibration/strain_calibration.csv` |
-| Co-contraction index column names in §30 | `MUSCLE_MAP` dict uses placeholder names; update to match actual EMG column names |
+| Bike torque in proprietary cumulative units | Needs strain gauge calibration coefficients → `calibration/strain_calibration.csv` |
+| Co-contraction index column names in §30 | `MUSCLE_MAP` dict uses placeholder names; update to match actual EMG column names once nb05 has run |
 | Bike config delta columns in §28 | `BIKE_FIT_PAIRS` dict uses placeholder names; update to match actual demographics CSV columns |
 | Participant 36 session 2 COSMED file | Confirm `-defo` vs plain version before analysis |
-| MVC trials for EMG normalisation | Not confirmed whether collected |
-| `ijson` missing from `requirements.txt` | Add `ijson>=2.6` |
-| `pingouin` and `statsmodels` required for notebooks 06–07 | `pip install pingouin statsmodels` on both machines |
+| MVC trials for EMG normalisation | Not confirmed whether collected; if not, z-score envelope is the normalisation |
+| Moxy MAC "1111" seen in participant-15 | Added to `config.yaml` as `left_quad_outer`; verify placement for other participants |

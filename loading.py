@@ -1,19 +1,3 @@
-"""
-loading.py — site-data JSON loader for the bike fitting dissertation study.
-
-Design goals
-------------
-* Memory-efficient: uses ijson to stream sensorData without loading the full
-  ~1.3 GB JSON into memory.  Each sensor-type channel is collected into a list,
-  converted to a DataFrame, then the file handle is released.
-* Correct cadence: derived from ANT+ Crank Time (seconds per revolution) as
-  60 / crank_time rather than from a missing "RPM" field.
-* Correct Trigno timestamps: each channel (EMG / ACC / GYRO) has a different
-  number of samples per packet and gets its own interpolated time grid.
-* Pressure data kept separate: 2-D pressure maps cannot be resampled with
-  .mean() and are returned via load_pressure_maps(), not in the timeseries.
-"""
-
 import pathlib
 from dataclasses import dataclass, field
 from enum import Enum
@@ -30,8 +14,6 @@ _HERE = pathlib.Path(__file__).parent
 with open(_HERE / "config.yaml") as _f:
     _config = yaml.safe_load(_f)
 
-
-# ── Constants ─────────────────────────────────────────────────────────────
 
 TRIGNO_CHANNELS = {
     "EMG 1":  "emg",
@@ -61,7 +43,7 @@ class SensorType(Enum):
     RESPIRATION_BELT     = 14
 
 
-# Sensor types whose data goes into the timeseries DataFrame
+#data goes into the timeseries DataFrame
 _TIMESERIES_TYPES = {
     SensorType.STRAIN_SEATPOST.value,
     SensorType.BIKE.value,
@@ -73,7 +55,7 @@ _TIMESERIES_TYPES = {
     SensorType.RESPIRATION_BELT.value,
 }
 
-# Sensor types that store 2-D pressure maps (handled separately)
+# store 2-D pressure maps
 _PRESSURE_TYPES = {
     SensorType.PRESSURE_SADDLE.value,
     SensorType.PRESSURE_LEFT_FOOT.value,
@@ -89,8 +71,6 @@ _PRESSURE_COL = {
 }
 
 
-# ── Metadata dataclass ────────────────────────────────────────────────────
-
 @dataclass
 class TrialMeta:
     trial_id:         str
@@ -105,17 +85,16 @@ class TrialMeta:
     user_info:        dict       = field(default_factory=dict)
 
 
-# ── Config helpers ────────────────────────────────────────────────────────
 
 def _trigno_location(sensor_id: str, meta: TrialMeta) -> Optional[str]:
     """Resolve a Trigno sensor_id → location key via config + per-session positions."""
-    # 1. Per-session positions array from JSON header (most specific)
+    # Per-session positions array from JSON header
     for label, sid in meta.trigno_positions:
         if str(sid).lstrip("0") == str(sensor_id).lstrip("0") and label:
             # Normalise label → snake_case key matching config defaults
             pass  # fall through to config lookup; positional label stored as-is
 
-    # 2. Config defaults / overrides
+    # Config defaults / overrides
     defaults  = _config.get("mappings", {}).get("trigno", {}).get("defaults", {})
     overrides = (
         _config.get("mappings", {}).get("trigno", {}).get("overrides", {})
@@ -138,8 +117,7 @@ def _moxy_location(device_mac: str, meta: TrialMeta) -> Optional[str]:
     return mapping.get("key")
 
 
-# ── Per-sensor-type remappers ─────────────────────────────────────────────
-
+#remapping
 def _remap_strain_seatpost(entry: dict) -> dict:
     return {
         "timestamp":         entry["timestamp"],
@@ -167,16 +145,11 @@ def _remap_heartrate(entry: dict) -> dict:
 
 def _remap_bike(entry: dict) -> dict:
     """ANT+ FE-C / power meter packet.
+    Power, should be constant from erg mode
 
-    Power is reported directly by the ERG and is reliable.
+    Cadence, cannot be derived from a single packet, requires a delta between consecutive CrankRevolutions values.  Raw counter is stored here.  cadence is computed in preprocess_trial_df() after sorting.
 
-    Cadence cannot be derived from a single packet — it requires a delta
-    between consecutive CrankRevolutions values.  The raw counter is stored
-    here; cadence is computed in preprocess_trial_df() after sorting.
-
-    Torque is a cumulative counter in proprietary units (NOT Nm).  The raw
-    value is stored; calibrated torque requires the strain gauge calibration
-    coefficients (see calibration/strain_calibration.csv).
+    Torque is cumulative counter in proprietary units (NOT Nm).  raw value is stored; calibrated torque requires the strain gauge calibration coefficients (see calibration/strain_calibration.csv).
     """
     return {
         "timestamp":               entry["timestamp"],

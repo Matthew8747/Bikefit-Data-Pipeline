@@ -369,7 +369,7 @@ Accepts `-Notebooks "5,6"` to run a subset (useful when iterating on analysis no
 
 ### `.gitignore`
 
-Excludes all raw data directories (`site-data/`, `cosmed/`, `demo/`, `mo-cap/*.json`), all pipeline outputs (`processed/`), Python bytecode, Jupyter checkpoint directories, virtual environments, and `.claude/`. The Qualisys TSV files (`mo-cap/*.tsv`) are explicitly un-ignored because they are small and contain no participant-identifiable data. The repository therefore contains only code and can be safely pushed to GitHub.
+Excludes all raw data directories (`site-data/`, `cosmed/`, `demo/`, `mo-cap/*.json`), all pipeline outputs (`processed/`), Python bytecode, Jupyter checkpoint directories and virtual environments. The Qualisys TSV files (`mo-cap/*.tsv`) are explicitly un-ignored because they are small and contain no participant-identifiable data. The repository therefore contains only code and can be safely pushed to GitHub.
 
 ---
 

@@ -1,11 +1,7 @@
-# Sensor configuration — bike fitting dissertation study
-# Adapted from Hugo's config (hugos/config.yaml).
-# Add per-participant overrides below when a sensor was placed differently.
-
+# Sensor configuration
 mappings:
   trigno:
-    # Reported IDs from the Delsys Trigno platform (not sticker IDs — they differ).
-    # Add per-participant overrides under 'overrides: participant-N: "session N": ...'
+    # Reported IDs from the Delsys platform - the stickers differ
     overrides: {}
     defaults:
       "1":
@@ -40,11 +36,10 @@ mappings:
         key: "left_lower_back"
 
   moxy:
-    # Device MAC (last 4 digits) → anatomical location.
-    # Add per-participant overrides when a Moxy was moved between sessions.
+    # Device MAC (last 4 digits)
     defaults:
       "1111":
-        key: "left_quad_outer"   # seen in participant-15; verify other participants
+        key: "left_quad_outer"  
       "8383":
         key: "left_quad_outer"
       "8386":
@@ -62,7 +57,7 @@ mappings:
       "9249":
         key: "right_calf"
     overrides: {}
-    # Example override — uncomment and fill when needed:
+    # Example override
     # overrides:
     #   participant-15:
     #     "session 3":

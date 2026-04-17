@@ -1,13 +1,11 @@
 #Requires -Version 5.1
 <#
-.SYNOPSIS
-    Set up the Python environment and run all dissertation notebooks in order.
 
 .DESCRIPTION
-    1. Creates (or reuses) a .venv virtual environment in the project root.
-    2. Installs all packages from requirements.txt.
-    3. Registers a Jupyter kernel named "dissdata" so VS Code can find it.
-    4. Executes each notebook in sequence, saving outputs in-place.
+    1. Creates (or reuses) a .venv virtual environment in project root.
+    2. Installs packages from requirements.txt.
+    3. Registers Jupyter kernel 
+    4. Executes each notebook in sequence
 
 .PARAMETER Notebooks
     Comma-separated list of notebook numbers to run (e.g. "1,2,3").

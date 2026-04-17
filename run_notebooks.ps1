@@ -71,6 +71,12 @@ function Write-Step  { param($msg) Write-Host "`n==> $msg" -ForegroundColor Cyan
 function Write-Ok    { param($msg) Write-Host "    $msg" -ForegroundColor Green }
 function Write-Warn  { param($msg) Write-Host "    $msg" -ForegroundColor Yellow }
 function Write-Fail  { param($msg) Write-Host "    $msg" -ForegroundColor Red }
+function Write-Progress-Spinner { 
+    param($msg, $secondsElapsed)
+    $spinner = @('⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏')
+    $spinIndex = $secondsElapsed % $spinner.Length
+    Write-Host "    $($spinner[$spinIndex]) $msg" -ForegroundColor Gray
+}
 
 # -- 1. Create virtual environment --------------------------------------------
 Write-Step "Virtual environment"
@@ -91,8 +97,10 @@ Write-Ok "Active pip:    $(pip --version)"
 # -- 3. Install requirements --------------------------------------------------
 if (-not $SkipInstall) {
     Write-Step "Installing requirements"
-    python -m pip install --upgrade pip -q
-    python -m pip install -r $REQ_FILE -q
+    Write-Host "    Upgrading pip..."
+    python -m pip install --upgrade pip
+    Write-Host "    Installing packages from requirements.txt..." -ForegroundColor Gray
+    python -m pip install -r $REQ_FILE
     Write-Ok "Requirements installed"
 } else {
     Write-Warn "Skipping install (-SkipInstall flag set)"
@@ -123,16 +131,25 @@ foreach ($entry in $RUN.GetEnumerator()) {
     Write-Host "------------------------------------------------" -ForegroundColor DarkGray
 
     $nb_start = Get-Date
+    Write-Host "    Starting execution..." -ForegroundColor Gray
 
     # --ExecutePreprocessor.timeout=-1  disables per-cell timeout
     # (needed for site_data notebook which streams ~90 x 1-2 GB JSON files)
-    jupyter nbconvert `
-        --to notebook `
-        --execute `
-        --inplace `
-        --ExecutePreprocessor.timeout=-1 `
-        --ExecutePreprocessor.kernel_name="dissdata" `
-        "$nb_path"
+    # Capture output and display progress
+    $output_buffer = @()
+    $last_output = Get-Date
+    
+    & {
+        jupyter nbconvert `
+            --to notebook `
+            --execute `
+            --inplace `
+            --ExecutePreprocessor.timeout=-1 `
+            --ExecutePreprocessor.kernel_name="dissdata" `
+            "$nb_path" 2>&1
+    } | Tee-Object -Variable output_buffer | ForEach-Object {
+        Write-Host "    $_" -ForegroundColor Gray
+    }
 
     $nb_elapsed = (Get-Date) - $nb_start
     $nb_time    = "{0:mm\:ss}" -f $nb_elapsed
@@ -149,7 +166,7 @@ foreach ($entry in $RUN.GetEnumerator()) {
                 --no-input `
                 --output "analysis_report" `
                 --output-dir (Join-Path $ROOT "processed") `
-                "$nb_path"
+                "$nb_path" 2>&1 | ForEach-Object { Write-Host "      $_" -ForegroundColor Gray }
             if ($LASTEXITCODE -eq 0) {
                 Write-Ok "Report exported --> processed/analysis_report.html"
             } else {

@@ -21,7 +21,9 @@ NB01  demographics    ->  demographics.csv
 NB02  borg_rpe        ->  borg_rpe.csv, borg_power_drops.csv
 NB03  cosmed          ->  cosmed_summary.csv, cosmed_s{2,3}_timeseries.csv
 NB04  mocap           ->  mocap_cycle_means.csv, mocap_metadata.csv
-NB05  site_data       ->  emg_summary.csv, moxy_summary.csv, bike_summary.csv, pressure_means.csv
+NB05  site_data       ->  emg_summary.csv, imu_summary.csv, moxy_summary.csv, bike_summary.csv,
+                          pressure_means.csv, strain_seatpost_summary.csv, strain_handlebar_summary.csv,
+                          tidal_flow_summary.csv, data_quality.csv, sanity_checks.csv
 NB06  gender_analysis ->  mixed_anova_results.csv, stats_corrected.csv, effect_sizes_summary.csv, ...
 NB07  feature_fusion  ->  rf_feature_importances.csv, feature_importance_with_modality.csv, ...
 NB08  report          ->  processed/analysis_report.html
@@ -150,26 +152,69 @@ A separate fast pass reads only the JSON header to collect session-level metadat
 **Moxy (type 11)**
 Each packet is identified by device MAC address. The last 4 hex digits are looked up in `config.yaml` to resolve anatomical location. Channels: `total_hgb_concentration` (tHb, g/dL) and `current_saturated_hgb_percent` (SmO2, %). Last-5-min means per location saved to `moxy_summary.csv` as `last5min_{loc}_saturated` and `last5min_{loc}_total_hgb`.
 
-**Trigno EMG (type 10)**
-Each packet carries a `data` dict keyed by sensor ID. Only the `EMG 1` channel is retained; ACC and GYRO channels are discarded immediately to bound memory. Sensor IDs are looked up in `config.yaml` (zero-padding stripped: `"01"` -> `"1"`).
+**Trigno EMG + IMU (type 10)**
+Each packet carries a `data` dict keyed by sensor ID. All available channels are extracted in the same loop iteration:
 
-A rolling 6-minute deque keeps only recent packets. At end of pass, last-5-min packets are concatenated per muscle and processed through the EMG envelope pipeline:
+| Channel | Rate | Output |
+|---|---|---|
+| `EMG 1` | ~1259 Hz (~34 samples/packet) | `emg_summary.csv` |
+| `ACC X/Y/Z` | ~296 Hz (~8 samples/packet) | `imu_summary.csv` |
+| `GYRO X/Y/Z` | ~740 Hz (~20 samples/packet) | `imu_summary.csv` |
+
+Sensor IDs are looked up in `config.yaml` (zero-padding stripped: `"01"` → `"1"`). A rolling 6-minute deque keeps all channels together. At the end of the pass:
+
+**EMG** — last-5-min packets concatenated per muscle, then the envelope pipeline:
 1. Z-score (removes DC offset and inter-electrode gain differences)
-2. 4th-order zero-phase Butterworth high-pass at 5 Hz (removes pedalling-frequency motion artefacts)
+2. 4th-order zero-phase Butterworth high-pass at 5 Hz (pedalling-frequency motion artefact removal)
 3. Full-wave rectification
 4. 4th-order zero-phase Butterworth low-pass at 20 Hz (smooth linear envelope)
 
-Amplitude is not min-max normalised so cross-session and cross-muscle recruitment ratios remain comparable. Last-5-min mean envelope per muscle saved to `emg_summary.csv` as `last5min_{loc}_emg`.
+Last-5-min mean envelope saved to `emg_summary.csv` as `last5min_{loc}_emg`. Not min-max normalised — preserves cross-session recruitment ratios.
+
+**IMU** — per sensor location, per-axis means and vector RMS from the last 5 minutes saved to `imu_summary.csv`:
+
+| Column | Definition |
+|---|---|
+| `imu_acc_{x,y,z}_mean` | Mean acceleration per axis |
+| `imu_acc_mag_rms` | RMS of `√(x²+y²+z²)` — ~9.81 at rest, elevated during pedalling |
+| `imu_acc_mag_sd` | SD of magnitude — movement variability / trunk instability proxy |
+| `imu_gyro_{x,y,z}_mean` | Mean angular velocity per axis |
+| `imu_gyro_mag_rms` | RMS of angular velocity magnitude |
+
+Primary use: `left_lower_back` / `right_lower_back` sensors for trunk stability in NB06 §35.
 
 **Pressure (types 1, 3, 4, 5)**
-Each packet's 20x20 matrix is accumulated into a running mean during the single pass. The time-averaged pressure map (400 values) per location per participant/session is saved to `pressure_means.csv`.
+Each packet's 20x20 matrix is accumulated into a running mean during the single pass. The time-averaged pressure map (400 values) per location per participant/session is saved to `pressure_means.csv`. Derived metrics (centre of pressure x/y, L/R asymmetry %, contact area) are computed in NB06.
+
+**Strain gauges (types 2 and 9)**
+Three-channel strain sensors on the seatpost (type 2) and handlebar stem (type 9). Raw values have an unknown resting baseline that varies between sessions (sensor compression at power-on, temperature drift). Normalisation: the 1st percentile of the full-session signal is subtracted as a resting baseline, so values represent load *above* rest. Spike removal: samples outside ±5×IQR from the median are dropped before last-5-min statistics are computed. Spike counts are recorded in `sanity_checks.csv`. Saved to `strain_seatpost_summary.csv` and `strain_handlebar_summary.csv`.
+
+**Respiration belt / tidal flow (type 14)**
+Two-channel resistive belt on the thorax (`sensor_0`, `sensor_1`). Same 1st-percentile normalisation as strain gauges. Last-5-min statistics: mean (sustained breathing effort), RMS (tidal volume proxy), peak-to-peak range (excursion amplitude). Saved to `tidal_flow_summary.csv`.
+
+**Data validity checks**
+After all files are processed, NB05 produces `data_quality.csv` with per-session flags:
+
+| Flag | Criterion |
+|---|---|
+| `duration_ok` | Session timestamp span ≥ 1000 s |
+| `hr_ok` | At least one HR reading in 30–220 bpm range |
+| `power_ok` | Last-5-min mean power is not null |
+| `power_stable` | Power coefficient of variation ≤ 0.15 (ERG pacing consistency) |
+| `emg_complete` | All 15 expected Trigno channels produced signal |
+| `moxy_complete` | All 8 expected Moxy locations produced SmO2 data |
+| `has_strain_sp/hb` | Respective strain sensor had packets |
+| `has_resp` | Respiration belt had packets |
+| `imu_n_locs` | Count of Trigno sensors that produced ACC data |
+
+Sessions failing `duration_ok` or `power_ok` are flagged for exclusion in NB06 §34. Other flags are informational.
 
 ---
 
 ## Step 6 -- Gender analysis (`06_gender_analysis.ipynb`)
 
 **Source:** all `processed/` CSVs
-**Outputs:** `gender_stats_summary.csv`, `gender_stats_summary_full.csv`, `mixed_anova_results.csv`, `stats_corrected.csv`, `effect_sizes_summary.csv`, `bootstrap_cis.csv`, `h1_prepost_overall.csv`, `pressure_summary.csv`, `vo2_slope_ge.csv`, plus numerous `.png` figures
+**Outputs:** `gender_stats_summary.csv`, `mixed_anova_results.csv`, `stats_corrected.csv`, `effect_sizes_summary.csv`, `bootstrap_cis.csv`, `h1_prepost_overall.csv`, `pressure_summary.csv`, `pressure_stats.csv`, `strain_gauge_stats.csv`, `tidal_flow_stats.csv`, `imu_stats.csv`, `vo2_slope_ge.csv`, plus numerous `.png` figures
 
 This notebook contains all statistical analysis, structured in 33 numbered sections plus three hypothesis-specific sections (H1, H2, H2/H3). All Wilcoxon and Mann-Whitney results are accumulated in a `stat_results` list throughout the notebook and compiled into the summary CSVs at the end.
 

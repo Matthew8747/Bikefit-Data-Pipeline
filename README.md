@@ -1,17 +1,17 @@
-# DissData — Bike Fitting Study: Data Repository
+# DissData - Bike Fitting Study: Data Repository
 
 ## Study Overview
 
-This repository contains raw and processed data from a crossover cycling study examining how professional bike fitting affects physiological performance, biomechanics, muscle activation, and rider comfort — and whether those effects differ between male and female participants.
+This repository contains raw and processed data from a crossover cycling study examining how professional bike fitting affects physiological performance, biomechanics, muscle activation, and rider comfort -- and whether those effects differ between male and female participants.
 
 **Design summary:**
-- **Session 1** — Screening, anthropometric measurements, self-selected bike fit, ramp test to establish FTP
-- **Session 2** — 20-minute constant-power trial at 95% FTP (self-selected fit)
-- **Session 3** — 20-minute constant-power trial at 95% FTP (professionally adjusted fit)
+- **Session 1** -- Screening, anthropometric measurements, self-selected bike fit, ramp test to establish FTP
+- **Session 2** -- 20-minute constant-power trial at 95% FTP (self-selected fit)
+- **Session 3** -- 20-minute constant-power trial at 95% FTP (professionally adjusted fit)
 
 RPE recorded at 4, 9, 14, and 19 minutes. If a participant could not maintain power, it was reduced in 5% steps.
 
-**Participants:** ~51 (IDs 1–51, plus test/demo files)
+**Participants:** ~51 (IDs 1-51, plus test/demo files)
 
 ---
 

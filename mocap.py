@@ -1,8 +1,8 @@
 """
-mocap.py — motion capture loading and joint angle computation.
+mocap.py -- motion capture loading and joint angle computation.
 
 Adapted directly from Hugo's hugos/mocap.py.
-Mocap data is stored as JSON files (Theia3D output) with 4×4 homogeneous
+Mocap data is stored as JSON files (Theia3D output) with 4x4 homogeneous
 pose matrices per segment, one file per participant/session.
 """
 
@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from scipy.signal import butter, sosfiltfilt
 
-# ── Joint definitions ─────────────────────────────────────────────────────
+# -- Joint definitions ------------------------------------------------------
 # Each entry: (proximal_segment, distal_segment)
 JOINT_ANGLE_COMPONENTS = {
     "left_knee_angle":      ("l_thigh",  "l_shank"),
@@ -41,12 +41,12 @@ CRANK_REF_COL  = "right_knee_angle_z"
 FS_MOCAP       = 100          # Theia export frame rate (Hz)
 FILTER_CUTOFF  = 6            # Low-pass cutoff for joint angles (Hz)
 TRIM_SECONDS   = 60           # Trim this many seconds from start/end
-N_CRANK_BINS   = 36           # 10° per bin
-MIN_CYCLE_MS   = 400          # Minimum pedal cycle duration (ms) → 150 RPM
-MAX_CYCLE_MS   = 1000         # Maximum pedal cycle duration (ms) →  60 RPM
+N_CRANK_BINS   = 36           # 10 deg per bin
+MIN_CYCLE_MS   = 400          # Minimum pedal cycle duration (ms) -> 150 RPM
+MAX_CYCLE_MS   = 1000         # Maximum pedal cycle duration (ms) -> 60 RPM
 
 
-# ── Core angle computation ─────────────────────────────────────────────────
+# -- Core angle computation -------------------------------------------------
 
 def compute_euler_angles(
     pose_matrices_a: np.ndarray,
@@ -74,7 +74,7 @@ def compute_euler_angles(
 def _parse_segment_poses(segments: list) -> dict:
     """Parse raw segment list into {name: (N, 4, 4) pose array}.
 
-    Invalid poses (len ≠ 16) are replaced by forward-fill or identity.
+    Invalid poses (len != 16) are replaced by forward-fill or identity.
     """
     pose_dict = {}
     for seg in segments:
@@ -103,7 +103,7 @@ def _build_joint_angle_df(joint_angles: dict, frame_rate: float) -> pd.DataFrame
     return pd.DataFrame(data)
 
 
-# ── File loading ──────────────────────────────────────────────────────────
+# -- File loading -----------------------------------------------------------
 
 def load_joint_angles(filename: "str | Path") -> "tuple[pd.DataFrame, dict]":
     """Load a Theia3D mocap JSON and return (joint_angle_df, metadata).
@@ -142,7 +142,7 @@ def load_joint_angles(filename: "str | Path") -> "tuple[pd.DataFrame, dict]":
     return df, meta
 
 
-# ── Filtering ─────────────────────────────────────────────────────────────
+# -- Filtering --------------------------------------------------------------
 
 def apply_lowpass_filter(
     df: pd.DataFrame,
@@ -165,10 +165,10 @@ def apply_lowpass_filter(
     return df
 
 
-# ── Crank cycle extraction ────────────────────────────────────────────────
+# -- Crank cycle extraction -------------------------------------------------
 
 def estimate_crank_angle_mocap(df: pd.DataFrame, ref_col: str = CRANK_REF_COL) -> pd.DataFrame:
-    """Estimate crank angle (0–360°) from knee flexion minima (TDC).
+    """Estimate crank angle (0-360 deg) from knee flexion minima (TDC).
 
     Uses the filtered `right_knee_angle_z` column as proxy for crank position.
     TDC (top dead centre, leg most extended) = minima of knee flexion.

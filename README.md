@@ -255,14 +255,3 @@ Python 3.11+ required. NB05 (site-data) runs without a per-cell timeout because 
 Participant IDs in filenames (`participant-N`) match the `Participant ID` column in `demo/session-1-form.xlsx`. The column `Name (to be deleted after collection concludes)` in that form should be removed before sharing data externally.
 
 ---
-
-## Known Issues and Open Items
-
-| Item | Status |
-|---|---|
-| Theia3D JSON files not yet in `mo-cap/` | NB04 is ready; results pending upload |
-| `participant-36-session-2-defo.xlsx` | Duplicate COSMED export -- confirm canonical version |
-| `participant-99` | Test/demo recording -- excluded from analysis |
-| Bike strain gauge calibration | Raw counts only; calibration coefficients TBC |
-| MVC trials for EMG normalisation | Not confirmed whether collected; z-score envelope used if not |
-| Moxy MAC `1111` (participant-15) | Mapped to `left_quad_outer` in config.yaml; verify for other participants |

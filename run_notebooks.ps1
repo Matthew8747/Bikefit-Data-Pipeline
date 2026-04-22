@@ -69,12 +69,6 @@ function Write-Step  { param($msg) Write-Host "`n==> $msg" -ForegroundColor Cyan
 function Write-Ok    { param($msg) Write-Host "    $msg" -ForegroundColor Green }
 function Write-Warn  { param($msg) Write-Host "    $msg" -ForegroundColor Yellow }
 function Write-Fail  { param($msg) Write-Host "    $msg" -ForegroundColor Red }
-function Write-Progress-Spinner { 
-    param($msg, $secondsElapsed)
-    $spinner = @('⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏')
-    $spinIndex = $secondsElapsed % $spinner.Length
-    Write-Host "    $($spinner[$spinIndex]) $msg" -ForegroundColor Gray
-}
 
 # -- 1. Create virtual environment --------------------------------------------
 Write-Step "Virtual environment"

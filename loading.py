@@ -87,14 +87,7 @@ class TrialMeta:
 
 
 def _trigno_location(sensor_id: str, meta: TrialMeta) -> Optional[str]:
-    """Resolve a Trigno sensor_id → location key via config + per-session positions."""
-    # Per-session positions array from JSON header
-    for label, sid in meta.trigno_positions:
-        if str(sid).lstrip("0") == str(sensor_id).lstrip("0") and label:
-            # Normalise label → snake_case key matching config defaults
-            pass  # fall through to config lookup; positional label stored as-is
-
-    # Config defaults / overrides
+    """Resolve a Trigno sensor_id to a location key via config."""
     defaults  = _config.get("mappings", {}).get("trigno", {}).get("defaults", {})
     overrides = (
         _config.get("mappings", {}).get("trigno", {}).get("overrides", {})
@@ -106,7 +99,7 @@ def _trigno_location(sensor_id: str, meta: TrialMeta) -> Optional[str]:
 
 
 def _moxy_location(device_mac: str, meta: TrialMeta) -> Optional[str]:
-    """Resolve a Moxy device_mac → location key via config + per-session positions."""
+    """Resolve a Moxy device_mac to a location key via config."""
     defaults  = _config.get("mappings", {}).get("moxy", {}).get("defaults", {})
     overrides = (
         _config.get("mappings", {}).get("moxy", {}).get("overrides", {})
@@ -174,7 +167,7 @@ def _remap_moxy(entry: dict, meta: TrialMeta) -> Optional[dict]:
     mac  = str(entry.get("device_mac", ""))
     loc  = _moxy_location(mac, meta)
     if not loc:
-        return None   # unknown MAC — silently skip (logged at file level)
+        return None   # unknown MAC -- silently skip (logged at file level)
     return {
         "timestamp":                          entry["timestamp"],
         f"moxy_{loc}_total_hgb_concentration": entry.get("total_hgb_concentration"),
@@ -195,9 +188,9 @@ def _expand_trigno(entry: dict, next_ts: Optional[float], meta: TrialMeta) -> li
 
     Each channel (EMG / ACC / GYRO) has a different sample count per packet,
     reflecting different hardware sampling rates:
-        EMG  ~ 34 samples  → ~1259 Hz  (34 × ~37 packets/s)
-        GYRO ~ 20 samples  → ~740 Hz
-        ACC  ~  8 samples  → ~296 Hz
+        EMG  ~ 34 samples  -> ~1259 Hz  (34 * ~37 packets/s)
+        GYRO ~ 20 samples  -> ~740 Hz
+        ACC  ~  8 samples  -> ~296 Hz
 
     Timestamps for each channel are interpolated uniformly within
     [entry_ts, next_entry_ts] using that channel's own sample count.
@@ -220,7 +213,7 @@ def _expand_trigno(entry: dict, next_ts: Optional[float], meta: TrialMeta) -> li
         return []
 
     # Group channels by sample count so we build one row per sample-slot
-    # Key: n_samples → {col_name: values_array}
+    # Key: n_samples -> {col_name: values_array}
     groups: dict[int, dict[str, list]] = {}
 
     for sensor_id, loc in sensor_locs.items():
@@ -248,7 +241,7 @@ def _expand_trigno(entry: dict, next_ts: Optional[float], meta: TrialMeta) -> li
     return rows
 
 
-# ── Streaming file reader ─────────────────────────────────────────────────
+# -- Streaming file reader --------------------------------------------------
 
 def _stream_meta(file_path: pathlib.Path) -> TrialMeta:
     """Read metadata from the JSON header without touching sensorData."""
@@ -289,7 +282,7 @@ def _stream_packets(
 ) -> tuple[list[dict], dict[int, list]]:
     """Stream sensorData and split into:
     - timeseries rows  (flat dicts for scalar sensors + expanded Trigno rows)
-    - pressure_packets (sensor_type_int → list of (timestamp, 2d_array))
+    - pressure_packets (sensor_type_int -> list of (timestamp, 2d_array))
     """
     ts_rows: list[dict]           = []
     pres:    dict[int, list]      = {}
@@ -345,7 +338,7 @@ def _remap_scalar(st: int, entry: dict, meta: TrialMeta) -> Optional[dict]:
     return None
 
 
-# ── Public API ────────────────────────────────────────────────────────────
+# -- Public API -------------------------------------------------------------
 
 def get_trial_meta(file_path: "str | pathlib.Path") -> TrialMeta:
     """Return TrialMeta (header only) without streaming sensorData. Fast."""
@@ -372,7 +365,7 @@ def load_trial(
     Returns
     -------
     DataFrame indexed by datetime (if preprocess=True) or with a 'timestamp'
-    column (if preprocess=False).  Pressure maps are NOT included here —
+    column (if preprocess=False).  Pressure maps are NOT included here --
     use load_pressure_maps() for those.
     """
     fp   = pathlib.Path(file_path)
@@ -427,7 +420,7 @@ def load_pressure_maps(
         try:
             arr   = np.stack([f for _, f in frames_list], axis=0)   # (N, H, W)
         except ValueError:
-            # Mixed frame sizes — pad to largest
+            # Mixed frame sizes -- pad to largest
             shapes = [f.shape for _, f in frames_list]
             H = max(s[0] for s in shapes)
             W = max(s[1] for s in shapes if len(s) > 1)
@@ -445,7 +438,7 @@ def scan_trial_metadata(file_path: "str | pathlib.Path") -> dict:
 
     sensorData is an array-of-arrays where each inner array holds all packets
     for one sensor type.  We only peek at the first element of each inner array
-    to identify the type, then count the rest by iterating — avoiding full field
+    to identify the type, then count the rest by iterating -- avoiding full field
     parsing of every packet payload.
 
     Typically ~2-3 s for a 1.3 GB file.

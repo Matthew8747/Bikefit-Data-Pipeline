@@ -1,4 +1,4 @@
-# Pipeline — Bike Fitting Dissertation Study
+# Pipeline - Bike Fitting Dissertation Study
 
 ## Overview
 
@@ -161,33 +161,33 @@ Each packet carries a `data` dict keyed by sensor ID. All available channels are
 | `ACC X/Y/Z` | ~296 Hz (~8 samples/packet) | `imu_summary.csv` |
 | `GYRO X/Y/Z` | ~740 Hz (~20 samples/packet) | `imu_summary.csv` |
 
-Sensor IDs are looked up in `config.yaml` (zero-padding stripped: `"01"` → `"1"`). A rolling 6-minute deque keeps all channels together. At the end of the pass:
+Sensor IDs are looked up in `config.yaml` (zero-padding stripped: `"01"` -> `"1"`). A rolling 6-minute deque keeps all channels together. At the end of the pass:
 
-**EMG** — last-5-min packets concatenated per muscle, then the envelope pipeline:
+**EMG** -- last-5-min packets concatenated per muscle, then the envelope pipeline:
 1. Z-score (removes DC offset and inter-electrode gain differences)
 2. 4th-order zero-phase Butterworth high-pass at 5 Hz (pedalling-frequency motion artefact removal)
 3. Full-wave rectification
 4. 4th-order zero-phase Butterworth low-pass at 20 Hz (smooth linear envelope)
 
-Last-5-min mean envelope saved to `emg_summary.csv` as `last5min_{loc}_emg`. Not min-max normalised — preserves cross-session recruitment ratios.
+Last-5-min mean envelope saved to `emg_summary.csv` as `last5min_{loc}_emg`. Not min-max normalised -- preserves cross-session recruitment ratios.
 
-**IMU** — per sensor location, per-axis means and vector RMS from the last 5 minutes saved to `imu_summary.csv`:
+**IMU** -- per sensor location, per-axis means and vector RMS from the last 5 minutes saved to `imu_summary.csv`:
 
 | Column | Definition |
 |---|---|
 | `imu_acc_{x,y,z}_mean` | Mean acceleration per axis |
-| `imu_acc_mag_rms` | RMS of `√(x²+y²+z²)` — ~9.81 at rest, elevated during pedalling |
-| `imu_acc_mag_sd` | SD of magnitude — movement variability / trunk instability proxy |
+| `imu_acc_mag_rms` | RMS of `sqrt(x^2+y^2+z^2)` -- ~9.81 at rest, elevated during pedalling |
+| `imu_acc_mag_sd` | SD of magnitude -- movement variability / trunk instability proxy |
 | `imu_gyro_{x,y,z}_mean` | Mean angular velocity per axis |
 | `imu_gyro_mag_rms` | RMS of angular velocity magnitude |
 
-Primary use: `left_lower_back` / `right_lower_back` sensors for trunk stability in NB06 §35.
+Primary use: `left_lower_back` / `right_lower_back` sensors for trunk stability in NB06 section 35.
 
 **Pressure (types 1, 3, 4, 5)**
 Each packet's 20x20 matrix is accumulated into a running mean during the single pass. The time-averaged pressure map (400 values) per location per participant/session is saved to `pressure_means.csv`. Derived metrics (centre of pressure x/y, L/R asymmetry %, contact area) are computed in NB06.
 
 **Strain gauges (types 2 and 9)**
-Three-channel strain sensors on the seatpost (type 2) and handlebar stem (type 9). Raw values have an unknown resting baseline that varies between sessions (sensor compression at power-on, temperature drift). Normalisation: the 1st percentile of the full-session signal is subtracted as a resting baseline, so values represent load *above* rest. Spike removal: samples outside ±5×IQR from the median are dropped before last-5-min statistics are computed. Spike counts are recorded in `sanity_checks.csv`. Saved to `strain_seatpost_summary.csv` and `strain_handlebar_summary.csv`.
+Three-channel strain sensors on the seatpost (type 2) and handlebar stem (type 9). Raw values have an unknown resting baseline that varies between sessions (sensor compression at power-on, temperature drift). Normalisation: the 1st percentile of the full-session signal is subtracted as a resting baseline, so values represent load *above* rest. Spike removal: samples outside +/- 5 * IQR from the median are dropped before last-5-min statistics are computed. Spike counts are recorded in `sanity_checks.csv`. Saved to `strain_seatpost_summary.csv` and `strain_handlebar_summary.csv`.
 
 **Respiration belt / tidal flow (type 14)**
 Two-channel resistive belt on the thorax (`sensor_0`, `sensor_1`). Same 1st-percentile normalisation as strain gauges. Last-5-min statistics: mean (sustained breathing effort), RMS (tidal volume proxy), peak-to-peak range (excursion amplitude). Saved to `tidal_flow_summary.csv`.
@@ -197,17 +197,17 @@ After all files are processed, NB05 produces `data_quality.csv` with per-session
 
 | Flag | Criterion |
 |---|---|
-| `duration_ok` | Session timestamp span ≥ 1000 s |
-| `hr_ok` | At least one HR reading in 30–220 bpm range |
+| `duration_ok` | Session timestamp span >= 1000 s |
+| `hr_ok` | At least one HR reading in 30-220 bpm range |
 | `power_ok` | Last-5-min mean power is not null |
-| `power_stable` | Power coefficient of variation ≤ 0.15 (ERG pacing consistency) |
+| `power_stable` | Power coefficient of variation <= 0.15 (ERG pacing consistency) |
 | `emg_complete` | All 15 expected Trigno channels produced signal |
 | `moxy_complete` | All 8 expected Moxy locations produced SmO2 data |
 | `has_strain_sp/hb` | Respective strain sensor had packets |
 | `has_resp` | Respiration belt had packets |
 | `imu_n_locs` | Count of Trigno sensors that produced ACC data |
 
-Sessions failing `duration_ok` or `power_ok` are flagged for exclusion in NB06 §34. Other flags are informational.
+Sessions failing `duration_ok` or `power_ok` are flagged for exclusion in NB06 section 34. Other flags are informational.
 
 ---
 

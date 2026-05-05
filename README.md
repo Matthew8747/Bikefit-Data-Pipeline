@@ -2,72 +2,72 @@
 
 ## Study Overview
 
-This repository contains raw and processed data from a crossover cycling study examining how professional bike fitting affects physiological performance, biomechanics, muscle activation, and rider comfort -- and whether those effects differ between male and female participants.
+This repository contains raw and processed data from a crossover cycling study examining how professional bike fitting affects physiological performance, biomechanics, muscle activation, and rider comfort - and whether those effects differ between male and female participants.
 
 **Design summary:**
-- **Session 1** -- Screening, anthropometric measurements, self-selected bike fit, ramp test to establish FTP
-- **Session 2** -- 20-minute constant-power trial at 95% FTP (self-selected fit)
-- **Session 3** -- 20-minute constant-power trial at 95% FTP (professionally adjusted fit)
+- **Session 1** - Screening, anthropometric measurements, self-selected bike fit, ramp test to establish FTP
+- **Session 2** - 20-minute constant-power trial at 95% FTP (self-selected fit)
+- **Session 3** - 20-minute constant-power trial at 95% FTP (professionally adjusted fit)
 
 RPE recorded at 4, 9, 14, and 19 minutes. If a participant could not maintain power, it was reduced in 5% steps.
 
 **Participants:** ~51 (IDs 1-51, plus test/demo files)
 
----
+--
 
 ## Research Questions and Hypotheses
 
 | Label | RQ | Hypothesis |
-|---|---|---|
+|--|--|--|
 | **H1** | RQ1 | Professional fitting produces significant pre-to-post changes across multiple outcome variables |
 | **H2** | RQ2 | Condition x sex interaction is significant; females show larger changes in saddle pressure and gluteal activation |
 | **H3** | RQ3 | Sex differences in fitting response show higher feature importance for neuromuscular than kinematic measures |
 | **H4** | RQ4 | Change scores show meaningful cross-modal correlation with structure differing between sexes |
 
----
+--
 
 ## Repository Structure
 
 ```
 DissData/
-|-- demo/                        # Session 1 demographic & fit forms
-|   `-- session-1-form.xlsx      # Microsoft Forms export (one row per participant)
+|- demo/                        # Session 1 demographic & fit forms
+|   `- session-1-form.xlsx      # Microsoft Forms export (one row per participant)
 |
-|-- borg/                        # Borg RPE ratings
-|   `-- borg.xlsx                # All participants, sessions 2 & 3, RPE at 4/9/14/19 min
+|- borg/                        # Borg RPE ratings
+|   `- borg.xlsx                # All participants, sessions 2 & 3, RPE at 4/9/14/19 min
 |
-|-- cosmed/                      # COSMED Omnia breath-by-breath metabolic data
-|   |-- participant-N-session-2.xlsx
-|   |-- participant-N-session-3.xlsx
-|   `-- export/                  # XML exports (named by participant initials)
-|       `-- INITIALS_TIMESTAMP.xml
+|- cosmed/                      # COSMED Omnia breath-by-breath metabolic data
+|   |- participant-N-session-2.xlsx
+|   |- participant-N-session-3.xlsx
+|   `- export/                  # XML exports (named by participant initials)
+|       `- INITIALS_TIMESTAMP.xml
 |
-|-- mo-cap/                      # Qualisys motion capture + Theia3D markerless pose
-|   |-- participant-N-session-N.json   # Theia3D pose matrices (awaiting upload)
-|   `-- participant-N-session-N.tsv   # Qualisys timing TSV (frame index + wall-clock)
+|- mo-cap/                      # Qualisys motion capture + Theia3D markerless pose
+|   |- participant-N-session-N.json   # Theia3D pose matrices (awaiting upload)
+|   `- participant-N-session-N.tsv   # Qualisys timing TSV (frame index + wall-clock)
 |
-|-- site-data/                   # Custom bike fitting platform session JSON (~1-2 GB each)
-|   `-- participant-N-session-N.json  # Full sensor stream: EMG+IMU, Moxy, pressure, strain, respiration, bike
+|- site-data/                   # Custom bike fitting platform session JSON (~1-2 GB each)
+|   `- participant-N-session-N.json  # Full sensor stream: EMG+IMU, Moxy, pressure, strain, respiration, bike
 |
-|-- notebooks/                   # Jupyter processing and analysis notebooks
-|   |-- 01_demographics.ipynb    # Clean intake form -> demographics.csv
-|   |-- 02_borg_rpe.ipynb        # Parse RPE and power drops
-|   |-- 03_cosmed.ipynb          # Epoch averages from breath-by-breath data
-|   |-- 04_mocap.ipynb           # Joint angles from Theia3D pose matrices
-|   |-- 05_site_data.ipynb       # Stream EMG, Moxy, pressure, bike from JSON
-|   |-- 06_gender_analysis.ipynb # All statistical analysis (H1-H4)
-|   |-- 07_feature_fusion_ml.ipynb  # PCA, cross-modal correlations, RF classifier
-|   `-- 08_report.ipynb          # Collates all outputs into a labelled HTML report
+|- notebooks/                   # Jupyter processing and analysis notebooks
+|   |- 01_demographics.ipynb    # Clean intake form -> demographics.csv
+|   |- 02_borg_rpe.ipynb        # Parse RPE and power drops
+|   |- 03_cosmed.ipynb          # Epoch averages from breath-by-breath data
+|   |- 04_mocap.ipynb           # Joint angles from Theia3D pose matrices
+|   |- 05_site_data.ipynb       # Stream EMG, Moxy, pressure, bike from JSON
+|   |- 06_gender_analysis.ipynb # All statistical analysis (H1-H4)
+|   |- 07_feature_fusion_ml.ipynb  # PCA, cross-modal correlations, RF classifier
+|   `- 08_report.ipynb          # Collates all outputs into a labelled HTML report
 |
-|-- processed/                   # Cleaned outputs (generated by notebooks; not in git)
-|-- config.yaml                  # Sensor-to-location mappings (Trigno IDs, Moxy MACs)
-|-- requirements.txt             # Python dependencies (pinned minimum versions)
-|-- run_notebooks.ps1            # PowerShell: create venv, install deps, run all notebooks
-|-- PIPELINE.md                  # Detailed per-modality processing decisions
-`-- README.md                    # This file
+|- processed/                   # Cleaned outputs (generated by notebooks; not in git)
+|- config.yaml                  # Sensor-to-location mappings (Trigno IDs, Moxy MACs)
+|- requirements.txt             # Python dependencies (pinned minimum versions)
+|- run_notebooks.ps1            # PowerShell: create venv, install deps, run all notebooks
+|- PIPELINE.md                  # Detailed per-modality processing decisions
+`- README.md                    # This file
 ```
 
----
+--
 
 ## Data Modalities
 
@@ -84,14 +84,14 @@ Microsoft Forms export containing:
 - Some resting HR readings were unreliable (noted in cells)
 - `Watts/` column (AL) = W/kg (calculated post-hoc)
 
----
+--
 
 ### 2. Borg RPE (`borg/`)
 
 Single Excel file, one row per participant, columns for sessions 2 and 3.
 
 | Column group | Contents |
-|---|---|
+|--|--|
 | 4m / 9m / 14m / 19m | RPE (Borg CR10, 0-10 scale) at those time points |
 | Power Drop Times | Minutes at which power was reduced (e.g. "10, 14") |
 | Power Drop Amount | Watts dropped per reduction event |
@@ -101,60 +101,60 @@ Single Excel file, one row per participant, columns for sessions 2 and 3.
 - Some inexperienced riders could not maintain cadence above ~50 rpm, causing ERG-mode power spikes
 - Some participants completed session 2 but not session 3
 
----
+--
 
 ### 3. COSMED Breath-by-Breath (`cosmed/`)
 
 Per-participant Excel files exported from COSMED Omnia software, one file per session.
 
-**`Data` sheet** -- breath-by-breath timeseries (~3 s resolution):
+**`Data` sheet** - breath-by-breath timeseries (~3 s resolution):
 
 | Variable | Unit | Description |
-|---|---|---|
+|--|--|--|
 | t | s | Time from test start |
 | Rf | 1/min | Respiratory frequency |
 | VT | L(BTPS) | Tidal volume |
 | VE | L/min | Minute ventilation |
 | VO2 | mL/min | Oxygen uptake |
 | VCO2 | mL/min | CO2 output |
-| RQ | -- | Respiratory quotient (VCO2/VO2) |
+| RQ | - | Respiratory quotient (VCO2/VO2) |
 | VO2/kg | mL/min/kg | Relative VO2 |
-| VE/VO2, VE/VCO2 | -- | Ventilatory equivalents |
+| VE/VO2, VE/VCO2 | - | Ventilatory equivalents |
 | PetO2, PetCO2 | mmHg | End-tidal partial pressures |
 | EEkc, EEh | kcal/day, kcal/h | Energy expenditure |
 | Fat, CHO | g/min | Substrate oxidation rates |
-| Phase | -- | Test phase label |
+| Phase | - | Test phase label |
 | Cadence | 1/min | Pedalling cadence (if linked) |
 
 Epoch averages (0-5, 5-10, 10-15, 15-20 min) and last-5-min means are extracted in NB03 and stored as wide-format columns (`epoch1_0_5min_VO2`, `last5min_VO2`, etc.) in `cosmed_summary.csv`.
 
 **Known issues:**
 - Not all participants have a session-3 file
-- `participant-36-session-2-defo.xlsx` is a duplicate/corrected export -- confirm canonical version before analysis
+- `participant-36-session-2-defo.xlsx` is a duplicate/corrected export - confirm canonical version before analysis
 - `participant-99` is a test/demo recording
 
----
+--
 
 ### 4. Motion Capture (`mo-cap/`)
 
 Qualisys system (8 cameras, 100 Hz) with **Theia3D markerless pose estimation**.
 
-**Theia3D JSON** -- one file per participant/session. Contains body segment pose matrices (4x4 homogeneous transforms, 16 elements per frame). Joint angles (hip, knee, ankle, trunk inclination) are computed in NB04 by extracting relative rotation between proximal and distal segment pairs.
+**Theia3D JSON** - one file per participant/session. Contains body segment pose matrices (4x4 homogeneous transforms, 16 elements per frame). Joint angles (hip, knee, ankle, trunk inclination) are computed in NB04 by extracting relative rotation between proximal and distal segment pairs.
 
-**Qualisys TSV** -- timing-only export (`FILE_VERSION 2.0.0`, `NO_OF_MARKERS = 0`). Provides the frame-index to wall-clock time mapping used to align mocap with site-data and COSMED timeseries.
+**Qualisys TSV** - timing-only export (`FILE_VERSION 2.0.0`, `NO_OF_MARKERS = 0`). Provides the frame-index to wall-clock time mapping used to align mocap with site-data and COSMED timeseries.
 
 **Note:** Theia3D JSON files are pending upload. NB04 is ready to run once files are added to `mo-cap/`.
 
----
+--
 
-### 5. Site Data -- Custom Platform (`site-data/`)
+### 5. Site Data - Custom Platform (`site-data/`)
 
 Large JSON files (~1-2 GB per session) from the custom bike fitting platform. Each file streams all sensor types simultaneously using `ijson` in a single pass.
 
 **Top-level fields:**
 
 | Field | Description |
-|---|---|
+|--|--|
 | `_id` | MongoDB session document ID |
 | `name` | Session label ("session 2" / "session 3") |
 | `bikeId` | Bike identifier |
@@ -162,34 +162,34 @@ Large JSON files (~1-2 GB per session) from the custom bike fitting platform. Ea
 | `moxyPositions` | [muscle name, sensor ID] for up to 8 Moxy sensors |
 | `bikeAdjustments` | Bike fit parameters at time of session |
 | `duration` | Total recording duration (seconds) |
-| `sensorData` | Main data array -- nested arrays of timestamped sensor packets |
+| `sensorData` | Main data array - nested arrays of timestamped sensor packets |
 
 **Confirmed sensor types:**
 
 | Code | Sensor | Key fields |
-|---|---|---|
-| 1 | Pressure -- saddle | `sensor_data` (20x20 matrix, a.u.) |
-| 2 | Strain -- seatpost | `strain_0`, `strain_1`, `strain_2` |
-| 3 | Pressure -- left foot | `sensor_data` (20x20 matrix) |
-| 4 | Pressure -- right foot | `sensor_data` (20x20 matrix) |
-| 5 | Pressure -- handlebar | `sensor_data` (20x20 matrix) |
+|--|--|--|
+| 1 | Pressure - saddle | `sensor_data` (20x20 matrix, a.u.) |
+| 2 | Strain - seatpost | `strain_0`, `strain_1`, `strain_2` |
+| 3 | Pressure - left foot | `sensor_data` (20x20 matrix) |
+| 4 | Pressure - right foot | `sensor_data` (20x20 matrix) |
+| 5 | Pressure - handlebar | `sensor_data` (20x20 matrix) |
 | 6 | Bike (ANT+ ERG) | `Power` (W), `RPM`, `Torque`, `Crank Revolutions`, `Crank Time` |
 | 8 | Heart rate | `Heart Rate` (bpm) |
-| 9 | Strain -- handlebar | `strain_0`, `strain_1`, `strain_2` |
+| 9 | Strain - handlebar | `strain_0`, `strain_1`, `strain_2` |
 | 10 | Trigno EMG + IMU | `data[sensor_id][EMG 1]` @ ~1259 Hz; `ACC X/Y/Z` @ ~296 Hz; `GYRO X/Y/Z` @ ~740 Hz |
 | 11 | Moxy NIRS | `total_hgb_concentration` (tHb g/dL), `current_saturated_hgb_percent` (SmO2 %) |
 | 12 | VO2 | VO2 measurement |
 | 13 | Pedal | `Balance` (% left power split), `Power` (W) |
 | 14 | Respiration belt | `sensor_0`, `sensor_1` |
 
----
+--
 
 ## Processed Outputs
 
 All files written to `processed/` by the pipeline. Re-generated by running `run_notebooks.ps1`.
 
 | File | Source | Contents |
-|---|---|---|
+|--|--|--|
 | `demographics.csv` | NB01 | Cleaned anthropometrics, fit settings, FTP per participant |
 | `borg_rpe.csv` | NB02 | Long-format RPE (participant x session x timepoint) |
 | `borg_power_drops.csv` | NB02 | Participants who dropped power: times and amounts |
@@ -230,7 +230,7 @@ All files written to `processed/` by the pipeline. Re-generated by running `run_
 | `feature_importance_with_modality.csv` | NB07 | Same + modality group label per feature |
 | `analysis_report.html` | NB08 | Self-contained HTML report (all tables, figures, hypothesis labels) |
 
----
+--
 
 ## Running the Pipeline
 
@@ -248,10 +248,10 @@ All files written to `processed/` by the pipeline. Re-generated by running `run_
 
 Python 3.11+ required. NB05 (site-data) runs without a per-cell timeout because streaming ~90 large JSON files takes considerable time. NB08 is executed first (outputs saved in-place), then automatically exported to `processed/analysis_report.html` as a code-hidden HTML file.
 
----
+--
 
 ## Participant ID Mapping
 
 Participant IDs in filenames (`participant-N`) match the `Participant ID` column in `demo/session-1-form.xlsx`. The column `Name (to be deleted after collection concludes)` in that form should be removed before sharing data externally.
 
----
+--

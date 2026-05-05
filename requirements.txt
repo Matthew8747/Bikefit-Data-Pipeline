@@ -15,10 +15,10 @@ matplotlib>=3.7
 seaborn>=0.13
 
 # Data I/O
-openpyxl>=3.1          # .xlsx reading (COSMED, demographics, Borg)
-lxml>=4.9              # XML parsing (COSMED export)
-ijson>=2.6             # streaming JSON parser for ~1.3 GB site-data files
-pyyaml>=6.0            # config.yaml loading
+openpyxl>=3.1  # .xlsx reading (COSMED, demographics, Borg)
+lxml>=4.9   # XML parsing (COSMED export)
+ijson>=2.6 # streaming JSON parser for ~1.3 GB site-data files
+pyyaml>=6.0 # config.yaml loading
 
 # Notebooks
 jupyter>=1.0

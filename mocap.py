@@ -1,5 +1,5 @@
 """
-mocap.py -- motion capture loading and joint angle computation.
+mocap.py - motion capture loading and joint angle computation.
 
 Adapted directly from Hugo's hugos/mocap.py.
 Mocap data is stored as JSON files (Theia3D output) with 4x4 homogeneous
@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from scipy.signal import butter, sosfiltfilt
 
-# -- Joint definitions ------------------------------------------------------
+# - Joint definitions ---------------------------
 # Each entry: (proximal_segment, distal_segment)
 JOINT_ANGLE_COMPONENTS = {
     "left_knee_angle":      ("l_thigh",  "l_shank"),
@@ -46,7 +46,7 @@ MIN_CYCLE_MS   = 400          # Minimum pedal cycle duration (ms) -> 150 RPM
 MAX_CYCLE_MS   = 1000         # Maximum pedal cycle duration (ms) -> 60 RPM
 
 
-# -- Core angle computation -------------------------------------------------
+# - Core angle computation -------------------------
 
 def compute_euler_angles(
     pose_matrices_a: np.ndarray,
@@ -55,12 +55,12 @@ def compute_euler_angles(
     """Relative Euler angles (yaw, pitch, roll) between two pose series.
 
     Parameters
-    ----------
+    -----
     pose_matrices_a, pose_matrices_b : (N, 4, 4) arrays
         Homogeneous pose matrices for the proximal and distal segments.
 
     Returns
-    -------
+    ----
     (N, 3) array of [yaw, pitch, roll] in degrees.
     """
     relative = np.linalg.inv(pose_matrices_a) @ pose_matrices_b
@@ -103,7 +103,7 @@ def _build_joint_angle_df(joint_angles: dict, frame_rate: float) -> pd.DataFrame
     return pd.DataFrame(data)
 
 
-# -- File loading -----------------------------------------------------------
+# - File loading ------------------------------
 
 def load_joint_angles(filename: "str | Path") -> "tuple[pd.DataFrame, dict]":
     """Load a Theia3D mocap JSON and return (joint_angle_df, metadata).
@@ -116,7 +116,7 @@ def load_joint_angles(filename: "str | Path") -> "tuple[pd.DataFrame, dict]":
         }
 
     Returns
-    -------
+    ----
     df : DataFrame with columns timestamp, {joint}_{x|y|z}  (54 angle columns)
     meta : dict with frame_rate, num_frames, duration (s)
     """
@@ -142,7 +142,7 @@ def load_joint_angles(filename: "str | Path") -> "tuple[pd.DataFrame, dict]":
     return df, meta
 
 
-# -- Filtering --------------------------------------------------------------
+# - Filtering -------------------------------
 
 def apply_lowpass_filter(
     df: pd.DataFrame,
@@ -165,7 +165,7 @@ def apply_lowpass_filter(
     return df
 
 
-# -- Crank cycle extraction -------------------------------------------------
+# - Crank cycle extraction -------------------------
 
 def estimate_crank_angle_mocap(df: pd.DataFrame, ref_col: str = CRANK_REF_COL) -> pd.DataFrame:
     """Estimate crank angle (0-360 deg) from knee flexion minima (TDC).
@@ -211,7 +211,7 @@ def extract_crank_cycles(
     """Bin joint angles by crank position and average across cycles.
 
     Returns
-    -------
+    ----
     (n_cycles, n_bins, n_features) array.
     """
     if joint_cols is None:

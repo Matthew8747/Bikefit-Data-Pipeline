@@ -167,7 +167,7 @@ def _remap_moxy(entry: dict, meta: TrialMeta) -> Optional[dict]:
     mac  = str(entry.get("device_mac", ""))
     loc  = _moxy_location(mac, meta)
     if not loc:
-        return None   # unknown MAC -- silently skip (logged at file level)
+        return None   # unknown MAC - silently skip (logged at file level)
     return {
         "timestamp":                          entry["timestamp"],
         f"moxy_{loc}_total_hgb_concentration": entry.get("total_hgb_concentration"),
@@ -241,7 +241,7 @@ def _expand_trigno(entry: dict, next_ts: Optional[float], meta: TrialMeta) -> li
     return rows
 
 
-# -- Streaming file reader --------------------------------------------------
+# - Streaming file reader -------------------------
 
 def _stream_meta(file_path: pathlib.Path) -> TrialMeta:
     """Read metadata from the JSON header without touching sensorData."""
@@ -338,7 +338,7 @@ def _remap_scalar(st: int, entry: dict, meta: TrialMeta) -> Optional[dict]:
     return None
 
 
-# -- Public API -------------------------------------------------------------
+# - Public API -------------------------------
 
 def get_trial_meta(file_path: "str | pathlib.Path") -> TrialMeta:
     """Return TrialMeta (header only) without streaming sensorData. Fast."""
@@ -353,7 +353,7 @@ def load_trial(
     """Load a site-data JSON and return a preprocessed timeseries DataFrame.
 
     Parameters
-    ----------
+    -----
     file_path:
         Path to the site-data JSON file.
     sensor_types:
@@ -363,9 +363,9 @@ def load_trial(
         power/cadence filtering, EMG envelope, 1 ms resample).
 
     Returns
-    -------
+    ----
     DataFrame indexed by datetime (if preprocess=True) or with a 'timestamp'
-    column (if preprocess=False).  Pressure maps are NOT included here --
+    column (if preprocess=False).  Pressure maps are NOT included here -
     use load_pressure_maps() for those.
     """
     fp   = pathlib.Path(file_path)
@@ -397,7 +397,7 @@ def load_pressure_maps(
     """Stream pressure sensor packets and return time-stacked arrays.
 
     Returns
-    -------
+    ----
     dict keyed by sensor name ('saddle', 'left_foot', 'right_foot', 'handlebar').
     Each value is (timestamps_ms, frames) where:
       timestamps_ms : float array of shape (n_packets,)
@@ -420,7 +420,7 @@ def load_pressure_maps(
         try:
             arr   = np.stack([f for _, f in frames_list], axis=0)   # (N, H, W)
         except ValueError:
-            # Mixed frame sizes -- pad to largest
+            # Mixed frame sizes - pad to largest
             shapes = [f.shape for _, f in frames_list]
             H = max(s[0] for s in shapes)
             W = max(s[1] for s in shapes if len(s) > 1)
@@ -438,7 +438,7 @@ def scan_trial_metadata(file_path: "str | pathlib.Path") -> dict:
 
     sensorData is an array-of-arrays where each inner array holds all packets
     for one sensor type.  We only peek at the first element of each inner array
-    to identify the type, then count the rest by iterating -- avoiding full field
+    to identify the type, then count the rest by iterating - avoiding full field
     parsing of every packet payload.
 
     Typically ~2-3 s for a 1.3 GB file.

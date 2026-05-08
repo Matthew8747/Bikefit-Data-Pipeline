@@ -1,16 +1,16 @@
 """
-preprocessing.py -- sensor preprocessing pipeline for the bike fitting study.
+preprocessing.py - sensor preprocessing pipeline for the bike fitting study.
 
 Adapted from Hugo's hugos/preprocessing.py.
 
 Changes from original
----------------------
+-----------
 * _ROW_FILTERS: invalid values now yield np.nan (not None) so they become NaN
   in the DataFrame after .apply().
-* bike_torque is left as instantaneous Nm (no diff) -- the ERG controller
+* bike_torque is left as instantaneous Nm (no diff) - the ERG controller
   already reports per-packet torque, not a cumulative revolution counter.
 * Pressure columns (saddle_pressure, *_foot_pressure, handlebar_pressure) are
-  not present in the timeseries DataFrame -- they are handled by
+  not present in the timeseries DataFrame - they are handled by
   loading.load_pressure_maps().  No special-casing needed here.
 * EMG envelope: applied to every column matching *_emg using compiled regex.
 * interpolate(limit=100): preserves large NaN gaps from absent sensors rather
@@ -25,7 +25,7 @@ from scipy.interpolate import interp1d
 from scipy.signal import butter, sosfiltfilt
 
 
-# -- EMG --------------------------------------------------------------------
+# - EMG ----------------------------------
 
 TRIGNO_FS_HZ = 1259   # Delsys Trigno native EMG sampling rate
 
@@ -46,24 +46,24 @@ def preprocess_emg_envelope(data: pd.Series, fs: int = TRIGNO_FS_HZ) -> pd.Serie
     if std == 0.0:
         return data.copy()
 
-    # 1. Z-score -- removes DC offset and electrode gain differences
+    # 1. Z-score - removes DC offset and electrode gain differences
     normed = (clean.values - clean.mean()) / std
 
-    # 2. High-pass at 5 Hz -- removes pedalling-frequency motion artifacts
+    # 2. High-pass at 5 Hz - removes pedalling-frequency motion artifacts
     sos_hp = butter(4, 5.0, fs=fs, btype="high", analog=False, output="sos")
     hp = sosfiltfilt(sos_hp, normed)
 
     # 3. Full-wave rectification
     rect = np.abs(hp)
 
-    # 4. Low-pass at 20 Hz -- extract smooth linear envelope
+    # 4. Low-pass at 20 Hz - extract smooth linear envelope
     sos_lp = butter(4, 20.0, fs=fs, btype="low", analog=False, output="sos")
     envelope = sosfiltfilt(sos_lp, rect)
 
     return pd.Series(envelope, index=clean.index).reindex(data.index)
 
 
-# -- Crank angle estimation -------------------------------------------------
+# - Crank angle estimation -------------------------
 
 def estimate_crank_angles(df: pd.DataFrame) -> pd.DataFrame:
     """Estimate right/left crank angles (0-360 deg) from the right quad outer IMU.
@@ -115,7 +115,7 @@ def estimate_crank_angles(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-# -- Main preprocessing pipeline --------------------------------------------
+# - Main preprocessing pipeline ----------------------
 
 _EMG_RE = re.compile(r".+_emg$")
 
@@ -124,9 +124,9 @@ def preprocess_trial_df(df: pd.DataFrame) -> pd.DataFrame:
     """Full preprocessing pipeline for a trial DataFrame.
 
     Steps
-    -----
+    ---
     1. Parse timestamps (Unix ms -> datetime); drop rows before 2000-01-01.
-    2. Row-level validity filters (bike_power, bike_cadence) -- invalid -> NaN.
+    2. Row-level validity filters (bike_power, bike_cadence) - invalid -> NaN.
     3. bike_power top 0.3% quantile clip.
     4. EMG envelope on every *_emg column.
     5. Resample to 1 ms grid; linear interpolation with limit=100 ms.
@@ -141,7 +141,7 @@ def preprocess_trial_df(df: pd.DataFrame) -> pd.DataFrame:
     if df.empty:
         return df
 
-    # 2. Row-level validity -- out-of-range -> NaN  (NOT None, which doesn't work)
+    # 2. Row-level validity - out-of-range -> NaN  (NOT None, which doesn't work)
     if "bike_power" in df.columns:
         mask = (df["bike_power"] <= 0) | (df["bike_power"] >= 1500)
         df.loc[mask, "bike_power"] = np.nan

@@ -13,18 +13,6 @@ RPE recorded at 4, 9, 14, and 19 minutes. If a participant could not maintain po
 
 **Participants:** ~51 (IDs 1-51, plus test/demo files)
 
---
-
-## Research Questions and Hypotheses
-
-| Label | RQ | Hypothesis |
-|--|--|--|
-| **H1** | RQ1 | Professional fitting produces significant pre-to-post changes across multiple outcome variables |
-| **H2** | RQ2 | Condition x sex interaction is significant; females show larger changes in saddle pressure and gluteal activation |
-| **H3** | RQ3 | Sex differences in fitting response show higher feature importance for neuromuscular than kinematic measures |
-| **H4** | RQ4 | Change scores show meaningful cross-modal correlation with structure differing between sexes |
-
---
 
 ## Repository Structure
 
@@ -128,12 +116,6 @@ Per-participant Excel files exported from COSMED Omnia software, one file per se
 
 Epoch averages (0-5, 5-10, 10-15, 15-20 min) and last-5-min means are extracted in NB03 and stored as wide-format columns (`epoch1_0_5min_VO2`, `last5min_VO2`, etc.) in `cosmed_summary.csv`.
 
-**Known issues:**
-- Not all participants have a session-3 file
-- `participant-36-session-2-defo.xlsx` is a duplicate/corrected export - confirm canonical version before analysis
-- `participant-99` is a test/demo recording
-
---
 
 ### 4. Motion Capture (`mo-cap/`)
 
@@ -147,7 +129,7 @@ Qualisys system (8 cameras, 100 Hz) with **Theia3D markerless pose estimation**.
 
 --
 
-### 5. Site Data - Custom Platform (`site-data/`)
+### 5. Site Data - Custom Platform
 
 Large JSON files (~1-2 GB per session) from the custom bike fitting platform. Each file streams all sensor types simultaneously using `ijson` in a single pass.
 
@@ -164,7 +146,7 @@ Large JSON files (~1-2 GB per session) from the custom bike fitting platform. Ea
 | `duration` | Total recording duration (seconds) |
 | `sensorData` | Main data array - nested arrays of timestamped sensor packets |
 
-**Confirmed sensor types:**
+**Sensor types:**
 
 | Code | Sensor | Key fields |
 |--|--|--|

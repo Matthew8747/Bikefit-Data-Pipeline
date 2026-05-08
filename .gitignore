@@ -1,7 +1,9 @@
 #rawdata - too big
-site-data/
 cosmed/
 mo-cap/
+
+# site-data: keep compressed (.json.gz via LFS), ignore raw uncompressed
+site-data/*.json
 
 # Keep timing TSVs (small, no PII)
 !mo-cap/*.tsv
@@ -33,5 +35,3 @@ desktop.ini
 *.swo
 .idea/
 .vscode/settings.json
-
-.claude/

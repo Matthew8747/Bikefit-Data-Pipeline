@@ -19,6 +19,19 @@ Use these files to see how the dissertation's numbers move once the data errors 
   so they line up file by file with the dissertation run's `processed/` outputs.
 - `figures/` – 40 charts. Two single-rider charts are held back (see below).
 - `MANIFEST.csv` – every file with size, row count and SHA-256.
+- `comparison_with_dissertation.xlsx` (and `_long.csv`) – each dissertation results table
+  (Tables 3, 5, 9, 11, 12, 13, 14, 16, 17) next to the re-run value for the same row, with
+  differences and flags (FDR survivor then/now, direction of effect). Built by
+  `pipeline_v2/compare_with_dissertation.py`. Dissertation values are transcribed from the PDF.
+
+## Headline changes against the dissertation (from the comparison workbook)
+- Paired n is 46–48 riders instead of 36.
+- H1: left-calf EMG still survives FDR (p_FDR .005); VCO2 no longer does (d_z +0.15, p_FDR .26).
+- End-trial RPE sex × session interaction: F = 4.89, p = .032 (dissertation 7.78, p = .009).
+- Saddle total force, posterior COP shift, seatpost unload and handlebar load: same direction and
+  similar size in both sexes, as before.
+- Six H1 variables changed sign; none had uncorrected p < .16 in either run and all have
+  |d_z| ≤ 0.23 (see `T13_H1_paired`).
 
 ## Held back (rider-level, kept off GitHub)
 Per-rider tables (demographics, COSMED, EMG, Moxy, bike, pressure, IMU, strain, mocap cycle

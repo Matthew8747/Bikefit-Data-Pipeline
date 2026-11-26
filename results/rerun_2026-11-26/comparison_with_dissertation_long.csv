@@ -1,0 +1,457 @@
+table,item,statistic,dissertation,rerun,note,difference (rerun - diss)
+T13 H1 paired (cohort),VCO2 (ml/min),n,36,46.0,,10.0
+T13 H1 paired (cohort),VCO2 (ml/min),dz,0.43,0.151,,-0.279
+T13 H1 paired (cohort),VCO2 (ml/min),p,0.001,0.0486,,0.047599999999999996
+T13 H1 paired (cohort),VCO2 (ml/min),pFDR,0.024,0.2624,,0.23840000000000003
+T13 H1 paired (cohort),EMG left calf,n,36,47.0,,11.0
+T13 H1 paired (cohort),EMG left calf,dz,-0.56,-0.543,,0.017000000000000015
+T13 H1 paired (cohort),EMG left calf,p,0.001,0.0001,,-0.0009
+T13 H1 paired (cohort),EMG left calf,pFDR,0.024,0.0054,,-0.0186
+T13 H1 paired (cohort),VO2/kg,n,36,46.0,,10.0
+T13 H1 paired (cohort),VO2/kg,dz,0.46,0.35,,-0.11000000000000004
+T13 H1 paired (cohort),VO2/kg,p,0.003,0.0173,,0.0143
+T13 H1 paired (cohort),VO2/kg,pFDR,0.053,0.1335,,0.08050000000000002
+T13 H1 paired (cohort),VT (L),n,36,46.0,,10.0
+T13 H1 paired (cohort),VT (L),dz,0.49,0.223,,-0.267
+T13 H1 paired (cohort),VT (L),p,0.005,0.0864,,0.0814
+T13 H1 paired (cohort),VT (L),pFDR,0.053,0.3277,,0.2747
+T13 H1 paired (cohort),EE (kcal),n,36,36.0,,0.0
+T13 H1 paired (cohort),EE (kcal),dz,0.39,0.385,,-0.0050000000000000044
+T13 H1 paired (cohort),EE (kcal),p,0.005,0.0049,,-0.00010000000000000026
+T13 H1 paired (cohort),EE (kcal),pFDR,0.053,0.0662,,0.013199999999999996
+T13 H1 paired (cohort),Heart rate (bpm),n,36,48.0,,12.0
+T13 H1 paired (cohort),Heart rate (bpm),dz,-0.35,-0.285,,0.065
+T13 H1 paired (cohort),Heart rate (bpm),p,0.01,0.0035,,-0.006500000000000001
+T13 H1 paired (cohort),Heart rate (bpm),pFDR,0.086,0.063,,-0.022999999999999993
+T13 H1 paired (cohort),Right calf SmO2 (%),n,35,46.0,,11.0
+T13 H1 paired (cohort),Right calf SmO2 (%),dz,-0.37,-0.215,,0.155
+T13 H1 paired (cohort),Right calf SmO2 (%),p,0.013,0.127,,0.114
+T13 H1 paired (cohort),Right calf SmO2 (%),pFDR,0.1,0.394,,0.29400000000000004
+T13 H1 paired (cohort),VO2 (ml/min),n,36,46.0,,10.0
+T13 H1 paired (cohort),VO2 (ml/min),dz,0.38,0.2,,-0.18
+T13 H1 paired (cohort),VO2 (ml/min),p,0.016,0.0971,,0.0811
+T13 H1 paired (cohort),VO2 (ml/min),pFDR,0.108,0.3277,,0.2197
+T13 H1 paired (cohort),EMG right lower back,n,36,47.0,,11.0
+T13 H1 paired (cohort),EMG right lower back,dz,0.36,0.324,,-0.035999999999999976
+T13 H1 paired (cohort),EMG right lower back,p,0.041,0.0377,,-0.0033000000000000043
+T13 H1 paired (cohort),EMG right lower back,pFDR,0.221,0.2262,,0.00520000000000001
+T13 H1 paired (cohort),RPE at 9 min,n,36,48.0,,12.0
+T13 H1 paired (cohort),RPE at 9 min,dz,-0.36,-0.466,,-0.10600000000000004
+T13 H1 paired (cohort),RPE at 9 min,p,0.041,0.0028,,-0.038200000000000005
+T13 H1 paired (cohort),RPE at 9 min,pFDR,0.221,0.063,,-0.158
+T13 H1 paired (cohort),Right glute SmO2 (%),n,36,46.0,,10.0
+T13 H1 paired (cohort),Right glute SmO2 (%),dz,0.41,0.411,,0.0010000000000000009
+T13 H1 paired (cohort),Right glute SmO2 (%),p,0.05,0.0162,,-0.033800000000000004
+T13 H1 paired (cohort),Right glute SmO2 (%),pFDR,0.244,0.1335,,-0.11049999999999999
+T13 H1 paired (cohort),Right glute tHgb,n,36,46.0,,10.0
+T13 H1 paired (cohort),Right glute tHgb,dz,-0.36,-0.21,,0.15
+T13 H1 paired (cohort),Right glute tHgb,p,0.06,0.3564,,0.2964
+T13 H1 paired (cohort),Right glute tHgb,pFDR,0.27,0.5336,,0.26359999999999995
+T13 H1 paired (cohort),Left calf SmO2 (%),n,35,35.0,,0.0
+T13 H1 paired (cohort),Left calf SmO2 (%),dz,-0.29,-0.377,,-0.08700000000000002
+T13 H1 paired (cohort),Left calf SmO2 (%),p,0.065,0.02,,-0.045
+T13 H1 paired (cohort),Left calf SmO2 (%),pFDR,0.27,0.135,,-0.135
+T13 H1 paired (cohort),PetCO2,n,36,46.0,,10.0
+T13 H1 paired (cohort),PetCO2,dz,-0.23,-0.253,,-0.022999999999999993
+T13 H1 paired (cohort),PetCO2,p,0.074,0.1474,,0.0734
+T13 H1 paired (cohort),PetCO2,pFDR,0.287,0.394,,0.10700000000000004
+T13 H1 paired (cohort),EMG left shin,n,36,47.0,,11.0
+T13 H1 paired (cohort),EMG left shin,dz,0.26,0.039,,-0.221
+T13 H1 paired (cohort),EMG left shin,p,0.095,0.5674,,0.47240000000000004
+T13 H1 paired (cohort),EMG left shin,pFDR,0.332,0.7473,,0.41529999999999995
+T13 H1 paired (cohort),RPE at 4 min,n,36,48.0,,12.0
+T13 H1 paired (cohort),RPE at 4 min,dz,-0.3,-0.419,,-0.119
+T13 H1 paired (cohort),RPE at 4 min,p,0.1,0.0077,,-0.09230000000000001
+T13 H1 paired (cohort),RPE at 4 min,pFDR,0.332,0.0832,,-0.24880000000000002
+T13 H1 paired (cohort),Right hamstring SmO2,n,36,47.0,,11.0
+T13 H1 paired (cohort),Right hamstring SmO2,dz,0.26,0.134,,-0.126
+T13 H1 paired (cohort),Right hamstring SmO2,p,0.105,0.1824,,0.07740000000000001
+T13 H1 paired (cohort),Right hamstring SmO2,pFDR,0.332,0.394,,0.062
+T13 H1 paired (cohort),CHO ox. rate,n,34,34.0,,0.0
+T13 H1 paired (cohort),CHO ox. rate,dz,0.32,0.319,,-0.0010000000000000009
+T13 H1 paired (cohort),CHO ox. rate,p,0.134,0.1338,,-0.00020000000000000573
+T13 H1 paired (cohort),CHO ox. rate,pFDR,0.375,0.394,,0.019000000000000017
+T13 H1 paired (cohort),PetO2,n,36,46.0,,10.0
+T13 H1 paired (cohort),PetO2,dz,0.15,0.184,,0.034
+T13 H1 paired (cohort),PetO2,p,0.135,0.1634,,0.02839999999999998
+T13 H1 paired (cohort),PetO2,pFDR,0.375,0.394,,0.019000000000000017
+T13 H1 paired (cohort),VE/VCO2,n,36,36.0,,0.0
+T13 H1 paired (cohort),VE/VCO2,dz,-0.18,-0.181,,-0.0010000000000000009
+T13 H1 paired (cohort),VE/VCO2,p,0.139,0.139,,0.0
+T13 H1 paired (cohort),VE/VCO2,pFDR,0.375,0.394,,0.019000000000000017
+T13 H1 paired (cohort),R. quad outer SmO2,n,34,43.0,,9.0
+T13 H1 paired (cohort),R. quad outer SmO2,dz,-0.22,0.146,,0.366
+T13 H1 paired (cohort),R. quad outer SmO2,p,0.168,0.4189,,0.2509
+T13 H1 paired (cohort),R. quad outer SmO2,pFDR,0.42,0.5953,,0.17530000000000007
+T13 H1 paired (cohort),VE/VO2,n,36,36.0,,0.0
+T13 H1 paired (cohort),VE/VO2,dz,0.15,0.148,,-0.0020000000000000018
+T13 H1 paired (cohort),VE/VO2,p,0.176,0.1763,,0.00030000000000002247
+T13 H1 paired (cohort),VE/VO2,pFDR,0.42,0.394,,-0.025999999999999968
+T13 H1 paired (cohort),Left glute SmO2,n,34,41.0,,7.0
+T13 H1 paired (cohort),Left glute SmO2,dz,-0.24,-0.028,,0.212
+T13 H1 paired (cohort),Left glute SmO2,p,0.179,0.7681,,0.5891
+T13 H1 paired (cohort),Left glute SmO2,pFDR,0.42,0.8641,,0.4441
+T13 H1 paired (cohort),R. quad outer tHgb,n,34,43.0,,9.0
+T13 H1 paired (cohort),R. quad outer tHgb,dz,-0.07,-0.272,,-0.202
+T13 H1 paired (cohort),R. quad outer tHgb,p,0.209,0.0923,,-0.1167
+T13 H1 paired (cohort),R. quad outer tHgb,pFDR,0.47,0.3277,,-0.14229999999999998
+T13 H1 paired (cohort),EMG right calf,n,36,47.0,,11.0
+T13 H1 paired (cohort),EMG right calf,dz,-0.25,-0.217,,0.033
+T13 H1 paired (cohort),EMG right calf,p,0.239,0.2448,,0.0058
+T13 H1 paired (cohort),EMG right calf,pFDR,0.516,0.4558,,-0.06020000000000003
+T13 H1 paired (cohort),EMG left hamstring,n,36,47.0,,11.0
+T13 H1 paired (cohort),EMG left hamstring,dz,0.22,0.017,,-0.203
+T13 H1 paired (cohort),EMG left hamstring,p,0.293,0.6257,,0.33270000000000005
+T13 H1 paired (cohort),EMG left hamstring,pFDR,0.586,0.7858,,0.1998000000000001
+T13 H1 paired (cohort),EMG left lat,n,36,47.0,,11.0
+T13 H1 paired (cohort),EMG left lat,dz,0.02,0.164,,0.14400000000000002
+T13 H1 paired (cohort),EMG left lat,p,0.293,0.2321,,-0.06089999999999998
+T13 H1 paired (cohort),EMG left lat,pFDR,0.586,0.4476,,-0.13839999999999997
+T13 H1 paired (cohort),VE,n,36,46.0,,10.0
+T13 H1 paired (cohort),VE,dz,0.0,-0.123,,-0.123
+T13 H1 paired (cohort),VE,p,0.371,0.8287,,0.4577
+T13 H1 paired (cohort),VE,pFDR,0.715,0.8868,,0.17180000000000006
+T13 H1 paired (cohort),R. hamstring tHgb,n,36,47.0,,11.0
+T13 H1 paired (cohort),R. hamstring tHgb,dz,0.07,0.228,,0.158
+T13 H1 paired (cohort),R. hamstring tHgb,p,0.396,0.0836,,-0.3124
+T13 H1 paired (cohort),R. hamstring tHgb,pFDR,0.738,0.3277,,-0.4103
+T13 H1 paired (cohort),EMG right lat,n,36,47.0,,11.0
+T13 H1 paired (cohort),EMG right lat,dz,0.19,0.054,,-0.136
+T13 H1 paired (cohort),EMG right lat,p,0.414,0.7333,,0.3193
+T13 H1 paired (cohort),EMG right lat,pFDR,0.745,0.8504,,0.10540000000000005
+T13 H1 paired (cohort),Rf (breaths/min),n,36,46.0,,10.0
+T13 H1 paired (cohort),Rf (breaths/min),dz,-0.2,-0.257,,-0.056999999999999995
+T13 H1 paired (cohort),Rf (breaths/min),p,0.451,0.2032,,-0.24780000000000002
+T13 H1 paired (cohort),Rf (breaths/min),pFDR,0.77,0.422,,-0.34800000000000003
+T13 H1 paired (cohort),L. hamstring tHgb,n,35,43.0,,8.0
+T13 H1 paired (cohort),L. hamstring tHgb,dz,0.14,0.122,,-0.018000000000000016
+T13 H1 paired (cohort),L. hamstring tHgb,p,0.461,0.3468,,-0.11420000000000002
+T13 H1 paired (cohort),L. hamstring tHgb,pFDR,0.77,0.5336,,-0.23640000000000005
+T13 H1 paired (cohort),L. quad outer SmO2,n,35,46.0,,11.0
+T13 H1 paired (cohort),L. quad outer SmO2,dz,0.13,0.269,,0.139
+T13 H1 paired (cohort),L. quad outer SmO2,p,0.471,0.0884,,-0.38259999999999994
+T13 H1 paired (cohort),L. quad outer SmO2,pFDR,0.77,0.3277,,-0.4423
+T13 H1 paired (cohort),EMG left quad outer,n,36,47.0,,11.0
+T13 H1 paired (cohort),EMG left quad outer,dz,-0.04,0.099,,0.139
+T13 H1 paired (cohort),EMG left quad outer,p,0.539,0.1655,,-0.37350000000000005
+T13 H1 paired (cohort),EMG left quad outer,pFDR,0.857,0.394,,-0.46299999999999997
+T13 H1 paired (cohort),EMG right shin,n,36,47.0,,11.0
+T13 H1 paired (cohort),EMG right shin,dz,-0.19,-0.11,,0.08
+T13 H1 paired (cohort),EMG right shin,p,0.581,0.9875,,0.4065000000000001
+T13 H1 paired (cohort),EMG right shin,pFDR,0.897,0.9875,,0.09050000000000002
+T13 H1 paired (cohort),L. quad outer tHgb,n,35,46.0,,11.0
+T13 H1 paired (cohort),L. quad outer tHgb,dz,0.18,0.177,,-0.0030000000000000027
+T13 H1 paired (cohort),L. quad outer tHgb,p,0.599,0.4948,,-0.10419999999999996
+T13 H1 paired (cohort),L. quad outer tHgb,pFDR,0.897,0.6851,,-0.21189999999999998
+T13 H1 paired (cohort),Pedal L/R balance,n,15,21.0,,6.0
+T13 H1 paired (cohort),Pedal L/R balance,dz,-0.16,-0.276,,-0.11600000000000002
+T13 H1 paired (cohort),Pedal L/R balance,p,0.639,0.1678,,-0.4712
+T13 H1 paired (cohort),Pedal L/R balance,pFDR,0.897,0.394,,-0.503
+T13 H1 paired (cohort),RPE at 19 min,n,34,45.0,,11.0
+T13 H1 paired (cohort),RPE at 19 min,dz,-0.11,-0.146,,-0.03599999999999999
+T13 H1 paired (cohort),RPE at 19 min,p,0.642,0.3407,,-0.3013
+T13 H1 paired (cohort),RPE at 19 min,pFDR,0.897,0.5336,,-0.36340000000000006
+T13 H1 paired (cohort),L. hamstring SmO2,n,35,43.0,,8.0
+T13 H1 paired (cohort),L. hamstring SmO2,dz,-0.17,-0.216,,-0.045999999999999985
+T13 H1 paired (cohort),L. hamstring SmO2,p,0.656,0.3656,,-0.29040000000000005
+T13 H1 paired (cohort),L. hamstring SmO2,pFDR,0.897,0.5336,,-0.36340000000000006
+T13 H1 paired (cohort),Cadence (rpm),n,36,48.0,,12.0
+T13 H1 paired (cohort),Cadence (rpm),dz,0.17,0.307,,0.13699999999999998
+T13 H1 paired (cohort),Cadence (rpm),p,0.669,0.0785,,-0.5905
+T13 H1 paired (cohort),Cadence (rpm),pFDR,0.897,0.3277,,-0.5693
+T13 H1 paired (cohort),EMG right quad inner,n,36,47.0,,11.0
+T13 H1 paired (cohort),EMG right quad inner,dz,-0.13,-0.05,,0.08
+T13 H1 paired (cohort),EMG right quad inner,p,0.681,0.9373,,0.2563
+T13 H1 paired (cohort),EMG right quad inner,pFDR,0.897,0.955,,0.05799999999999994
+T13 H1 paired (cohort),RQ,n,36,46.0,,10.0
+T13 H1 paired (cohort),RQ,dz,0.03,-0.176,,-0.206
+T13 H1 paired (cohort),RQ,p,0.762,0.2873,,-0.4747
+T13 H1 paired (cohort),RQ,pFDR,0.923,0.5005,,-0.4225000000000001
+T13 H1 paired (cohort),EMG right glute,n,36,47.0,,11.0
+T13 H1 paired (cohort),EMG right glute,dz,-0.02,-0.157,,-0.137
+T13 H1 paired (cohort),EMG right glute,p,0.786,0.3256,,-0.46040000000000003
+T13 H1 paired (cohort),EMG right glute,pFDR,0.923,0.5336,,-0.3894000000000001
+T13 H1 paired (cohort),Left calf tHgb,n,35,35.0,,0.0
+T13 H1 paired (cohort),Left calf tHgb,dz,-0.09,-0.097,,-0.007000000000000006
+T13 H1 paired (cohort),Left calf tHgb,p,0.802,0.7402,,-0.06180000000000008
+T13 H1 paired (cohort),Left calf tHgb,pFDR,0.923,0.8504,,-0.0726
+T13 H1 paired (cohort),RPE at 14 min,n,36,48.0,,12.0
+T13 H1 paired (cohort),RPE at 14 min,dz,-0.13,-0.238,,-0.10799999999999998
+T13 H1 paired (cohort),RPE at 14 min,p,0.835,0.2303,,-0.6047
+T13 H1 paired (cohort),RPE at 14 min,pFDR,0.923,0.4476,,-0.47540000000000004
+T13 H1 paired (cohort),Left glute tHgb,n,34,41.0,,7.0
+T13 H1 paired (cohort),Left glute tHgb,dz,-0.02,-0.031,,-0.011
+T13 H1 paired (cohort),Left glute tHgb,p,0.84,0.8375,,-0.0024999999999999467
+T13 H1 paired (cohort),Left glute tHgb,pFDR,0.923,0.8868,,-0.03620000000000001
+T13 H1 paired (cohort),Asymmetry %,n,15,21.0,,6.0
+T13 H1 paired (cohort),Asymmetry %,dz,-0.19,-0.19,,0.0
+T13 H1 paired (cohort),Asymmetry %,p,0.847,0.7335,,-0.11349999999999993
+T13 H1 paired (cohort),Asymmetry %,pFDR,0.923,0.8504,,-0.0726
+T13 H1 paired (cohort),EMG right hamstring,n,36,47.0,,11.0
+T13 H1 paired (cohort),EMG right hamstring,dz,-0.06,-0.152,,-0.092
+T13 H1 paired (cohort),EMG right hamstring,p,0.858,0.5255,,-0.3325
+T13 H1 paired (cohort),EMG right hamstring,pFDR,0.923,0.7094,,-0.2136
+T13 H1 paired (cohort),Power (W),n,36,48.0,,12.0
+T13 H1 paired (cohort),Power (W),dz,0.01,-0.11,,-0.12
+T13 H1 paired (cohort),Power (W),p,0.858,0.5864,,-0.27159999999999995
+T13 H1 paired (cohort),Power (W),pFDR,0.923,0.7539,,-0.16910000000000003
+T13 H1 paired (cohort),EMG right quad outer,n,36,47.0,,11.0
+T13 H1 paired (cohort),EMG right quad outer,dz,-0.09,0.056,,0.146
+T13 H1 paired (cohort),EMG right quad outer,p,0.871,0.6558,,-0.21519999999999995
+T13 H1 paired (cohort),EMG right quad outer,pFDR,0.923,0.8048,,-0.11820000000000008
+T13 H1 paired (cohort),EMG left lower back,n,36,47.0,,11.0
+T13 H1 paired (cohort),EMG left lower back,dz,0.11,0.189,,0.079
+T13 H1 paired (cohort),EMG left lower back,p,0.895,0.3415,,-0.5535
+T13 H1 paired (cohort),EMG left lower back,pFDR,0.923,0.5336,,-0.3894000000000001
+T13 H1 paired (cohort),EMG left quad inner,n,36,47.0,,11.0
+T13 H1 paired (cohort),EMG left quad inner,dz,0.0,-0.06,,-0.06
+T13 H1 paired (cohort),EMG left quad inner,p,0.895,0.8217,,-0.07330000000000003
+T13 H1 paired (cohort),EMG left quad inner,pFDR,0.923,0.8868,,-0.03620000000000001
+T13 H1 paired (cohort),Fat ox. rate,n,34,34.0,,0.0
+T13 H1 paired (cohort),Fat ox. rate,dz,-0.06,-0.059,,0.0010000000000000009
+T13 H1 paired (cohort),Fat ox. rate,p,0.906,0.906,,0.0
+T13 H1 paired (cohort),Fat ox. rate,pFDR,0.923,0.9408,,0.017799999999999927
+T13 H1 paired (cohort),Right calf tHgb,n,35,46.0,,11.0
+T13 H1 paired (cohort),Right calf tHgb,dz,-0.1,0.226,,0.326
+T13 H1 paired (cohort),Right calf tHgb,p,0.929,0.2585,,-0.6705000000000001
+T13 H1 paired (cohort),Right calf tHgb,pFDR,0.929,0.4653,,-0.46370000000000006
+T14 mixed ANOVA,VO2/kg | Sex,F,5.27,8.106095720808833,,2.8360957208088333
+T14 mixed ANOVA,VO2/kg | Sex,p,0.028,0.0066795037844893,,-0.0213204962155107
+T14 mixed ANOVA,VO2/kg | Sex,np2,0.134,0.1555690482787721,,0.021569048278772096
+T14 mixed ANOVA,VO2/kg | Session,F,7.4,5.59047330345484,,-1.8095266965451602
+T14 mixed ANOVA,VO2/kg | Session,p,0.01,0.0225358073978099,,0.0125358073978099
+T14 mixed ANOVA,VO2/kg | Session,np2,0.179,0.1127328079578011,,-0.06626719204219889
+T14 mixed ANOVA,VO2/kg | Interaction,F,0.36,0.570637936721249,,0.21063793672124898
+T14 mixed ANOVA,VO2/kg | Interaction,p,0.553,0.454030507853509,,-0.09896949214649103
+T14 mixed ANOVA,VO2/kg | Interaction,np2,0.01,0.0128030013286192,,0.002803001328619199
+T14 mixed ANOVA,VE | Sex,F,11.87,16.308534934283635,,4.438534934283636
+T14 mixed ANOVA,VE | Sex,p,0.002,0.0002121946801035,,-0.0017878053198965
+T14 mixed ANOVA,VE | Sex,np2,0.259,0.2704183570709277,,0.011418357070927698
+T14 mixed ANOVA,VE | Session,F,0.0,0.7198088484589146,,0.7198088484589146
+T14 mixed ANOVA,VE | Session,p,0.988,0.4007987317752201,,-0.5872012682247799
+T14 mixed ANOVA,VE | Session,np2,0.0,0.0160959732832963,,0.0160959732832963
+T14 mixed ANOVA,VE | Interaction,F,3.17,2.4186385874068184,,-0.7513614125931816
+T14 mixed ANOVA,VE | Interaction,p,0.084,0.127063360612568,,0.043063360612568005
+T14 mixed ANOVA,VE | Interaction,np2,0.085,0.0521049014148162,,-0.03289509858518381
+T14 mixed ANOVA,RQ | Sex,F,0.7,0.2012453443076194,,-0.49875465569238053
+T14 mixed ANOVA,RQ | Sex,p,0.407,0.6559190688129146,,0.24891906881291465
+T14 mixed ANOVA,RQ | Sex,np2,0.02,0.0045529338085388,,-0.0154470661914612
+T14 mixed ANOVA,RQ | Session,F,0.03,1.538414906506694,,1.508414906506694
+T14 mixed ANOVA,RQ | Session,p,0.875,0.221427487031235,,-0.6535725129687651
+T14 mixed ANOVA,RQ | Session,np2,0.001,0.0337827943652663,,0.0327827943652663
+T14 mixed ANOVA,RQ | Interaction,F,1.35,4.834637238990834,,3.484637238990834
+T14 mixed ANOVA,RQ | Interaction,p,0.254,0.033196117292693,,-0.220803882707307
+T14 mixed ANOVA,RQ | Interaction,np2,0.038,0.099000166937469,,0.06100016693746901
+T14 mixed ANOVA,RPE 19 min | Interaction,F,7.78,4.894888391506844,,-2.8851116084931565
+T14 mixed ANOVA,RPE 19 min | Interaction,p,0.009,0.0322968633116138,,0.023296863311613798
+T14 mixed ANOVA,RPE 19 min | Interaction,np2,0.196,0.1022006430309345,,-0.09379935696906551
+T14 mixed ANOVA,L. lower back EMG | Sex,F,4.84,7.245530743470681,,2.405530743470681
+T14 mixed ANOVA,L. lower back EMG | Sex,p,0.035,0.0099443677140685,,-0.025055632285931502
+T14 mixed ANOVA,L. lower back EMG | Sex,np2,0.125,0.1386823071823456,,0.013682307182345588
+T14 mixed ANOVA,L. lower back EMG | Interaction,F,0.38,0.6491074618637617,,0.26910746186376167
+T14 mixed ANOVA,L. lower back EMG | Interaction,p,0.54,0.424668974015172,,-0.11533102598482803
+T14 mixed ANOVA,L. lower back EMG | Interaction,np2,0.011,0.0142194995248491,,0.0032194995248491006
+T14 mixed ANOVA,L. quad outer EMG | Interaction,F,1.41,1.205377952305429,,-0.20462204769457082
+T14 mixed ANOVA,L. quad outer EMG | Interaction,p,0.244,0.2780894265878714,,0.034089426587871396
+T14 mixed ANOVA,L. quad outer EMG | Interaction,np2,0.04,0.0260873951415278,,-0.013912604858472202
+T14 mixed ANOVA,L. hamstring EMG | Interaction,F,3.21,0.0075858223634885,,-3.2024141776365114
+T14 mixed ANOVA,L. hamstring EMG | Interaction,p,0.082,0.930981123791077,,0.848981123791077
+T14 mixed ANOVA,L. hamstring EMG | Interaction,np2,0.086,0.000168545417953,,-0.085831454582047
+T14 mixed ANOVA,R. hamstring EMG | Interaction,F,0.27,0.0734952694293738,,-0.19650473057062623
+T14 mixed ANOVA,R. hamstring EMG | Interaction,p,0.607,0.787553774340616,,0.18055377434061604
+T14 mixed ANOVA,R. hamstring EMG | Interaction,np2,0.008,0.0016305651245826,,-0.0063694348754174
+T14 mixed ANOVA,R. calf EMG | Sex,F,4.45,5.90851768610152,,1.45851768610152
+T14 mixed ANOVA,R. calf EMG | Sex,p,0.042,0.0191162946336766,,-0.022883705366323403
+T14 mixed ANOVA,R. calf EMG | Sex,np2,0.116,0.1160614756558625,,6.14756558624946e-05
+T14 mixed ANOVA,R. calf EMG | Interaction,F,1.32,0.6772149779448396,,-0.6427850220551604
+T14 mixed ANOVA,R. calf EMG | Interaction,p,0.259,0.4148871495028229,,0.1558871495028229
+T14 mixed ANOVA,R. calf EMG | Interaction,np2,0.037,0.0148261004588793,,-0.0221738995411207
+T14 mixed ANOVA,R. glute EMG | Interaction,F,0.95,0.4448508146294146,,-0.5051491853705854
+T14 mixed ANOVA,R. glute EMG | Interaction,p,0.336,0.5081961303594043,,0.17219613035940423
+T14 mixed ANOVA,R. glute EMG | Interaction,np2,0.027,0.0097888056986691,,-0.0172111943013309
+T11 bootstrap CI,RPE 19 min | Male,mean,-0.575,-0.604,,-0.029000000000000026
+T11 bootstrap CI,RPE 19 min | Male,ci_lo,-1.075,-1.084,,-0.009000000000000119
+T11 bootstrap CI,RPE 19 min | Male,ci_hi,-0.1,-0.188,,-0.088
+T11 bootstrap CI,RPE 19 min | Female,mean,0.5,0.262,,-0.238
+T11 bootstrap CI,RPE 19 min | Female,ci_lo,-0.036,-0.381,,-0.34500000000000003
+T11 bootstrap CI,RPE 19 min | Female,ci_hi,1.0,0.857,,-0.14300000000000002
+T11 bootstrap CI,RPE 19 min | Male-Female,mean,-1.075,-0.866,,0.20899999999999996
+T11 bootstrap CI,RPE 19 min | Male-Female,ci_lo,-1.786,-1.634,,0.15200000000000014
+T11 bootstrap CI,RPE 19 min | Male-Female,ci_hi,-0.343,-0.14,,0.203
+T11 bootstrap CI,VO2/kg | Male-Female,mean,-2.315,-2.579,,-0.26400000000000023
+T11 bootstrap CI,VO2/kg | Male-Female,ci_lo,-9.631,-9.001,,0.6300000000000008
+T11 bootstrap CI,VO2/kg | Male-Female,ci_hi,4.713,3.771,,-0.9420000000000002
+T11 bootstrap CI,SmO2 (right glute) | Male-Female,mean,7.395,-2.579,,-9.974
+T11 bootstrap CI,SmO2 (right glute) | Male-Female,ci_lo,-8.826,-22.985,,-14.158999999999999
+T11 bootstrap CI,SmO2 (right glute) | Male-Female,ci_hi,24.593,15.623,,-8.97
+T12 CCI ANOVA,Quad/Hamstring | sex_assigned,F,0.45,0.7932990489414496,,0.34329904894144964
+T12 CCI ANOVA,Quad/Hamstring | sex_assigned,p,0.509,0.3778418584218689,,-0.1311581415781311
+T12 CCI ANOVA,Quad/Hamstring | sex_assigned,np2,0.013,0.0173234745130202,,0.004323474513020202
+T12 CCI ANOVA,Quad/Hamstring | session,F,0.01,0.4034761086858768,,0.3934761086858768
+T12 CCI ANOVA,Quad/Hamstring | session,p,0.936,0.5285163589306944,,-0.4074836410693057
+T12 CCI ANOVA,Quad/Hamstring | session,np2,0.0,0.0088864585548481,,0.0088864585548481
+T12 CCI ANOVA,Quad/Hamstring | Interaction,F,1.08,2.3900415719059662,,1.3100415719059662
+T12 CCI ANOVA,Quad/Hamstring | Interaction,p,0.305,0.1291148217908864,,-0.1758851782091136
+T12 CCI ANOVA,Quad/Hamstring | Interaction,np2,0.031,0.0504334137010515,,0.019433413701051498
+T12 CCI ANOVA,TA/Gastroc | sex_assigned,F,3.02,3.736315178564663,,0.7163151785646629
+T12 CCI ANOVA,TA/Gastroc | sex_assigned,p,0.091,0.0595491852597394,,-0.031450814740260596
+T12 CCI ANOVA,TA/Gastroc | sex_assigned,np2,0.082,0.0766638832844707,,-0.005336116715529304
+T12 CCI ANOVA,TA/Gastroc | session,F,0.31,1.092345521026914,,0.7823455210269139
+T12 CCI ANOVA,TA/Gastroc | session,p,0.581,0.3015340594099051,,-0.2794659405900949
+T12 CCI ANOVA,TA/Gastroc | session,np2,0.009,0.0236990656187933,,0.0146990656187933
+T12 CCI ANOVA,TA/Gastroc | Interaction,F,0.3,0.3138335398706186,,0.013833539870618639
+T12 CCI ANOVA,TA/Gastroc | Interaction,p,0.587,0.5781156780705657,,-0.008884321929434225
+T12 CCI ANOVA,TA/Gastroc | Interaction,np2,0.009,0.00692577774499,,-0.002074222255009999
+T3 within-sex paired,Female | VO2,dz,0.79,0.4720541598208526,,-0.31794584017914745
+T3 within-sex paired,Female | VO2,p,0.01,0.0500726699829101,,0.0400726699829101
+T3 within-sex paired,Female | VO2,pFDR,0.104,0.2193,,0.1153
+T3 within-sex paired,Female | VO2/kg,dz,0.62,0.5115065130386586,,-0.10849348696134142
+T3 within-sex paired,Female | VO2/kg,p,0.01,0.0229163169860839,,0.012916316986083901
+T3 within-sex paired,Female | VO2/kg,pFDR,0.104,0.121,,0.017
+T3 within-sex paired,Female | VE,dz,0.65,0.170378787308266,,-0.479621212691734
+T3 within-sex paired,Female | VE,p,0.026,0.4244885444641113,,0.39848854446411125
+T3 within-sex paired,Female | VE,pFDR,0.178,0.7093,,0.5313000000000001
+T3 within-sex paired,Female | L. hamstring EMG,dz,0.75,0.0259990681741105,,-0.7240009318258895
+T3 within-sex paired,Female | L. hamstring EMG,p,0.018,0.247899055480957,,0.22989905548095702
+T3 within-sex paired,Female | L. hamstring EMG,pFDR,0.149,0.5741,,0.42510000000000003
+T3 within-sex paired,Female | L. calf EMG,dz,-0.56,-0.5364290788238503,,0.023570921176149784
+T3 within-sex paired,Female | L. calf EMG,p,0.035,0.0066494941711425,,-0.0283505058288575
+T3 within-sex paired,Female | L. calf EMG,pFDR,0.187,0.0423,,-0.1447
+T3 within-sex paired,Female | L. glute SmO2,dz,-0.65,0.0165339737622913,,0.6665339737622913
+T3 within-sex paired,Female | L. glute SmO2,p,0.049,0.4899673461914062,,0.4409673461914062
+T3 within-sex paired,Female | L. glute SmO2,pFDR,0.187,0.7279,,0.5408999999999999
+T3 within-sex paired,Female | R. quad outer SmO2,dz,-0.76,0.0149448466100291,,0.7749448466100292
+T3 within-sex paired,Female | R. quad outer SmO2,p,0.012,0.8408222198486328,,0.8288222198486328
+T3 within-sex paired,Female | R. quad outer SmO2,pFDR,0.104,0.9486,,0.8446
+T3 within-sex paired,Female | R. calf SmO2,dz,-0.74,-0.1967880487163989,,0.5432119512836011
+T3 within-sex paired,Female | R. calf SmO2,p,0.02,0.4733343124389648,,0.45333431243896477
+T3 within-sex paired,Female | R. calf SmO2,pFDR,0.149,0.7205,,0.5715
+T3 within-sex paired,Female | R. quad outer tHgb,dz,-0.62,-0.4007516678579436,,0.2192483321420564
+T3 within-sex paired,Female | R. quad outer tHgb,p,0.035,0.0531692504882812,,0.018169250488281198
+T3 within-sex paired,Female | R. quad outer tHgb,pFDR,0.187,0.2193,,0.032299999999999995
+T3 within-sex paired,Male | Heart rate,dz,-0.62,-0.5728231316310141,,0.047176868368985936
+T3 within-sex paired,Male | Heart rate,p,0.032,0.0093825459480285,,-0.0226174540519715
+T3 within-sex paired,Male | Heart rate,pFDR,0.187,0.0563,,-0.13069999999999998
+T3 within-sex paired,Male | L. calf EMG,dz,-0.54,-0.5695185067644564,,-0.02951850676445633
+T3 within-sex paired,Male | L. calf EMG,p,0.016,0.0067255496978759,,-0.0092744503021241
+T3 within-sex paired,Male | L. calf EMG,pFDR,0.149,0.0423,,-0.10669999999999999
+T3 within-sex paired,Male | R. calf EMG,dz,-0.52,-0.3931808087386736,,0.1268191912613264
+T3 within-sex paired,Male | R. calf EMG,p,0.038,0.0851390361785888,,0.0471390361785888
+T3 within-sex paired,Male | R. calf EMG,pFDR,0.187,0.3116,,0.12459999999999999
+T3 within-sex paired,Male | RPE at 4 min,dz,-0.48,-0.591983960539404,,-0.11198396053940407
+T3 within-sex paired,Male | RPE at 4 min,p,0.033,0.0041611955067022,,-0.0288388044932978
+T3 within-sex paired,Male | RPE at 4 min,pFDR,0.187,0.0305,,-0.1565
+T3 within-sex paired,Male | RPE at 9 min,dz,-0.84,-0.932978115639696,,-0.09297811563969605
+T3 within-sex paired,Male | RPE at 9 min,p,0.001,0.0001813517221111,,-0.0008186482778889
+T3 within-sex paired,Male | RPE at 9 min,pFDR,0.02,0.0024,,-0.0176
+T3 within-sex paired,Male | RPE at 19 min,dz,-0.5,-0.5290971992393348,,-0.029097199239334848
+T3 within-sex paired,Male | RPE at 19 min,p,0.034,0.0159889852462896,,-0.018011014753710402
+T3 within-sex paired,Male | RPE at 19 min,pFDR,0.187,0.0918,,-0.09519999999999999
+T5 saddle/strain,Saddle total force | All,delta,-21777,-25305.623541666664,,-3528.623541666664
+T5 saddle/strain,Saddle total force | All,dz,-0.9,-0.9842008087161036,,-0.08420080871610358
+T5 saddle/strain,Saddle total force | All,p,<.001,3.897497435900732e-09,,
+T5 saddle/strain,Saddle total force | Female,delta,-12117,-18101.326363636366,,-5984.326363636366
+T5 saddle/strain,Saddle total force | Female,dz,-0.93,-0.9100763082414708,,0.01992369175852926
+T5 saddle/strain,Saddle total force | Female,p,0.005,0.0001769065856933,,-0.0048230934143067
+T5 saddle/strain,Saddle total force | Male,delta,-28678,-31401.567307692312,,-2723.567307692312
+T5 saddle/strain,Saddle total force | Male,dz,-1.02,-1.092444793058994,,-0.07244479305899398
+T5 saddle/strain,Saddle total force | Male,p,<.001,1.3321638107299805e-05,,
+T5 saddle/strain,Saddle COPy | All,delta,0.45,0.6170625,,0.16706249999999995
+T5 saddle/strain,Saddle COPy | All,dz,0.85,0.980560802368651,,0.13056080236865097
+T5 saddle/strain,Saddle COPy | All,p,<.001,3.731835276816087e-07,,
+T5 saddle/strain,Saddle COPy | Female,delta,0.39,0.581590909090909,,0.19159090909090903
+T5 saddle/strain,Saddle COPy | Female,dz,1.04,0.92161679516791,,-0.11838320483209008
+T5 saddle/strain,Saddle COPy | Female,p,0.003,0.0002131462097167,,-0.0027868537902833
+T5 saddle/strain,Saddle COPy | Male,delta,0.49,0.6470769230769229,,0.1570769230769229
+T5 saddle/strain,Saddle COPy | Male,dz,0.79,1.013104775483472,,0.22310477548347207
+T5 saddle/strain,Saddle COPy | Male,p,0.004,0.0002086931145393,,-0.0037913068854607
+T5 saddle/strain,Seatpost S1 mean load | All,delta,-386,-299.31173521300127,,86.68826478699873
+T5 saddle/strain,Seatpost S1 mean load | All,dz,-1.02,-0.7167505731458346,,0.30324942685416545
+T5 saddle/strain,Seatpost S1 mean load | All,p,<.001,0.0006477972965512,,
+T5 saddle/strain,Handlebar S1 mean load | All,delta,26.6,36.63565122218276,,10.035651222182757
+T5 saddle/strain,Handlebar S1 mean load | All,dz,0.83,0.6880582667280682,,-0.1419417332719317
+T5 saddle/strain,Handlebar S1 mean load | All,p,<.001,0.0001100092028991,,
+T5 saddle/strain,Handlebar S1 mean load | Female,delta,17.2,20.771529712297877,,3.5715297122978775
+T5 saddle/strain,Handlebar S1 mean load | Female,dz,0.74,0.4225259720403469,,-0.31747402795965307
+T5 saddle/strain,Handlebar S1 mean load | Female,p,0.017,0.1041503906249999,,0.0871503906249999
+T5 saddle/strain,Handlebar S1 mean load | Male,delta,32.9,48.22866309479094,,15.32866309479094
+T5 saddle/strain,Handlebar S1 mean load | Male,dz,0.91,0.8927327013485972,,-0.017267298651402863
+T5 saddle/strain,Handlebar S1 mean load | Male,p,0.001,0.0003969669342041,,-0.0006030330657959
+T9 demographics,Age,d,-0.26,-0.2609604927102257,,-0.000960492710225691
+T9 demographics,Age,p,0.92,0.9247903978955448,,0.004790397895544807
+T9 demographics,Height,d,-1.94,-1.9392711733178691,,0.000728826682130812
+T9 demographics,Height,p,<.001,2.970750344565514e-07,,
+T9 demographics,Weight,d,-1.25,-1.2471653287432034,,0.002834671256796595
+T9 demographics,Weight,p,<.001,0.0001137286203428,,
+T9 demographics,Inside leg,d,-0.9,,,
+T9 demographics,Inside leg,p,0.003,,,
+T9 demographics,FTP,d,-1.47,-1.474389848943962,,-0.004389848943961994
+T9 demographics,FTP,p,<.001,8.752561567835035e-06,,
+T9 demographics,Relative power,d,-0.63,-0.6347880163070918,,-0.0047880163070918025
+T9 demographics,Relative power,p,0.046,0.0464896333814344,,0.0004896333814344012
+T9 demographics,Cycling h/wk,d,0.33,0.3257903867576288,,-0.004209613242371235
+T9 demographics,Cycling h/wk,p,0.87,0.8747456616482729,,0.0047456616482729475
+T16 cross-modal rs,L. lower back EMG ~ R. lower back EMG,r_s,0.64,0.3499074930619796,,-0.2900925069380204
+T16 cross-modal rs,R. lat EMG ~ L. lat EMG,r_s,0.61,0.3826318223866791,,-0.2273681776133209
+T16 cross-modal rs,R. calf EMG ~ R. quad inner EMG,r_s,0.54,0.3693339500462535,,-0.1706660499537465
+T16 cross-modal rs,RQ ~ R. lat EMG,r_s,-0.52,-0.308695652173913,,0.21130434782608704
+T16 cross-modal rs,R. calf EMG ~ L. shin EMG,r_s,0.48,0.3396160962072155,,-0.14038390379278448
+T16 cross-modal rs,VO2/kg ~ L. hamstring EMG,r_s,0.47,0.4862977602108037,,0.016297760210803702
+T16 cross-modal rs,R. glute EMG ~ R. lower back EMG,r_s,0.47,0.3548797409805736,,-0.11512025901942635
+T16 cross-modal rs,RQ ~ VO2/kg,r_s,-0.45,-0.2675917360468702,,0.1824082639531298
+T16 cross-modal rs,VE ~ VO2/kg,r_s,0.44,0.5534998458217699,,0.11349984582176992
+T16 cross-modal rs,R. lat EMG ~ R. lower back EMG,r_s,0.43,0.2854995374653099,,-0.14450046253469007
+T16 cross-modal rs,L. lower back EMG ~ L. lat EMG,r_s,0.42,0.362627197039778,,-0.05737280296022196
+T16 cross-modal rs,VO2/kg ~ R. lat EMG,r_s,0.41,0.2374176548089591,,-0.17258234519104088
+T16 cross-modal rs,L. lower back EMG ~ R. lat EMG,r_s,0.41,0.1993524514338575,,-0.21064754856614248
+T16 cross-modal rs,R. lower back EMG ~ L. lat EMG,r_s,0.41,0.2157724329324699,,-0.19422756706753008
+T16 cross-modal rs,R. quad inner EMG ~ R. quad outer EMG,r_s,0.39,0.2282608695652174,,-0.1617391304347826
+T16 cross-modal rs,R. glute EMG ~ L. lat EMG,r_s,0.38,0.456059204440333,,0.07605920444033298
+T16 cross-modal rs,R. calf EMG ~ R. quad outer EMG,r_s,0.38,0.3925763182238668,,0.01257631822386679
+T16 cross-modal rs,VE ~ RPE at 19 min,r_s,0.36,0.3472962786008358,,-0.012703721399164203
+T16 cross-modal rs,R. shin EMG ~ L. lat EMG,r_s,-0.35,-0.2537002775208141,,0.09629972247918589
+T16 cross-modal rs,L. hamstring EMG ~ L. lat EMG,r_s,0.34,0.3410037002775208,,0.0010037002775207804
+T17 RF importance,Left hamstring EMG,Female,0.0956,0.0568571452894162,,-0.03874285471058381
+T17 RF importance,Left hamstring EMG,Male,0.0441,0.0400080351510876,,-0.004091964848912402
+T17 RF importance,Left calf EMG,Female,0.0686,0.0824623214338932,,0.01386232143389321
+T17 RF importance,Left calf EMG,Male,0.0569,0.0862985233869797,,0.0293985233869797
+T17 RF importance,VO2/kg,Female,0.0675,0.058278710526388,,-0.009221289473612004
+T17 RF importance,VO2/kg,Male,0.0353,0.0368288429130943,,0.001528842913094304
+T17 RF importance,Right glute EMG,Female,0.058,0.0653633741008647,,0.0073633741008646905
+T17 RF importance,Right glute EMG,Male,0.0321,0.0341860579720481,,0.002086057972048104
+T17 RF importance,Right quad outer EMG,Female,0.0568,0.0334578794892013,,-0.023342120510798703
+T17 RF importance,Right quad outer EMG,Male,0.0537,0.0389195819092968,,-0.014780418090703198
+T17 RF importance,Right lat EMG,Female,0.0555,0.0450668889531952,,-0.010433111046804798
+T17 RF importance,Right lat EMG,Male,0.0369,0.0421072247876187,,0.005207224787618696
+T17 RF importance,Right lower back EMG,Female,0.052,0.0531005733636131,,0.0011005733636131054
+T17 RF importance,Right lower back EMG,Male,0.0714,0.0613276384683871,,-0.010072361531612908
+T17 RF importance,Left quad outer EMG,Female,0.0488,0.0656897511604878,,0.01688975116048779
+T17 RF importance,Left quad outer EMG,Male,0.0511,0.0408669742744594,,-0.0102330257255406
+T17 RF importance,Left lat EMG,Female,0.0448,0.0429690163030868,,-0.001830983696913202
+T17 RF importance,Left lat EMG,Male,0.0375,0.0400059861978667,,0.002505986197866704
+T17 RF importance,Bike cadence,Female,0.0438,0.0337220776118554,,-0.010077922388144596
+T17 RF importance,Bike cadence,Male,0.0442,0.0446890689193174,,0.0004890689193173953
+T17 RF importance,RQ,Female,0.0436,0.0650581080983115,,0.0214581080983115
+T17 RF importance,RQ,Male,0.0504,0.0467114691781532,,-0.0036885308218468013
+T17 RF importance,Right calf EMG,Female,0.042,0.0299984702951074,,-0.012001529704892603
+T17 RF importance,Right calf EMG,Male,0.0485,0.0443328160752383,,-0.004167183924761703
+T17 RF importance,Left lower back EMG,Female,0.037,0.0322035707324104,,-0.004796429267589601
+T17 RF importance,Left lower back EMG,Male,0.0378,0.0397092907032245,,0.0019092907032245005
+T17 RF importance,Right hamstring EMG,Female,0.037,0.0615728790459274,,0.0245728790459274
+T17 RF importance,Right hamstring EMG,Male,0.039,0.0352925722233515,,-0.0037074277766485017
+T17 RF importance,VE,Female,0.036,0.0304922558052533,,-0.005507744194746696
+T17 RF importance,VE,Male,0.0419,0.0462795917251549,,0.0043795917251549035
+T17 RF importance,RPE at 19 min,Female,0.0359,0.0242448473131795,,-0.011655152686820502
+T17 RF importance,RPE at 19 min,Male,0.0409,0.0419640065713025,,0.0010640065713025046
+T17 RF importance,Right quad inner EMG,Female,0.0344,0.0355042646162864,,0.0011042646162863975
+T17 RF importance,Right quad inner EMG,Male,0.0363,0.0359114067898485,,-0.00038859321015149995
+T17 RF importance,VO2 slope,Female,0.031,0.0358859760713951,,0.004885976071395098
+T17 RF importance,VO2 slope,Male,0.0639,0.0839227903176276,,0.020022790317627603
+T17 RF importance,Left quad inner EMG,Female,0.0304,0.0349964066631691,,0.004596406663169097
+T17 RF importance,Left quad inner EMG,Male,0.0421,0.0350250572876525,,-0.007074942712347501
+T17 RF importance,Right shin EMG,Female,0.0289,0.0373457189649355,,0.008445718964935501
+T17 RF importance,Right shin EMG,Male,0.0446,0.0391723709085056,,-0.005427629091494399
+T17 RF importance,Bike power,Female,0.0286,0.0336721571431764,,0.005072157143176402
+T17 RF importance,Bike power,Male,0.0308,0.0386696079628695,,0.0078696079628695
+T17 RF importance,Left shin EMG,Female,0.0238,0.0420576070188451,,0.0182576070188451
+T17 RF importance,Left shin EMG,Male,0.0605,0.0477710862769145,,-0.012728913723085496

@@ -58,7 +58,7 @@ if ($Notebooks -ne "") {
     $wanted = $Notebooks -split "," | ForEach-Object { [int]$_.Trim() }
     $RUN = [ordered]@{}
     foreach ($k in $ALL_NOTEBOOKS.Keys) {
-        if ($wanted -contains $k) { $RUN[$k] = $ALL_NOTEBOOKS[$k] }
+        if ($wanted -contains $k) { $RUN[[object]$k] = $ALL_NOTEBOOKS[[object]$k] }
     }
 } else {
     $RUN = $ALL_NOTEBOOKS
@@ -83,14 +83,14 @@ if (-not (Test-Path $VENV)) {
 # - 2. Activate -------------------------------
 Write-Step "Activating .venv"
 . $ACTIVATE
-Write-Ok "Active Python: $(python -version)"
-Write-Ok "Active pip:    $(pip -version)"
+Write-Ok "Active Python: $(python --version)"
+Write-Ok "Active pip:    $(pip --version)"
 
 # - 3. Install requirements -------------------------
 if (-not $SkipInstall) {
     Write-Step "Installing requirements"
     Write-Host "    Upgrading pip..."
-    python -m pip install -upgrade pip
+    python -m pip install --upgrade pip
     Write-Host "    Installing packages from requirements.txt..." -ForegroundColor Gray
     python -m pip install -r $REQ_FILE
     Write-Ok "Requirements installed"
@@ -100,7 +100,7 @@ if (-not $SkipInstall) {
 
 # - 4. Register Jupyter kernel for VS Code ------------------
 Write-Step "Registering Jupyter kernel"
-python -m ipykernel install -user -name "dissdata" -display-name "DissData (venv)"
+python -m ipykernel install --user --name "dissdata" --display-name "DissData (venv)"
 Write-Ok "Kernel 'dissdata' registered - select 'DissData (venv)' in VS Code"
 
 # - 5. Run notebooks -----------------------------
@@ -125,7 +125,7 @@ foreach ($entry in $RUN.GetEnumerator()) {
     $nb_start = Get-Date
     Write-Host "    Starting execution..." -ForegroundColor Gray
 
-    # -ExecutePreprocessor.timeout=-1  disables per-cell timeout
+    # --ExecutePreprocessor.timeout=-1  disables per-cell timeout
     # (needed for site_data notebook which streams ~90 x 1-2 GB JSON files)
     # Capture output and display progress
     $output_buffer = @()
@@ -133,11 +133,11 @@ foreach ($entry in $RUN.GetEnumerator()) {
     
     & {
         jupyter nbconvert `
-            -to notebook `
-            -execute `
-            -inplace `
-            -ExecutePreprocessor.timeout=-1 `
-            -ExecutePreprocessor.kernel_name="dissdata" `
+            --to notebook `
+            --execute `
+            --inplace `
+            --ExecutePreprocessor.timeout=-1 `
+            --ExecutePreprocessor.kernel_name="dissdata" `
             "$nb_path" 2>&1
     } | Tee-Object -Variable output_buffer | ForEach-Object {
         Write-Host "    $_" -ForegroundColor Gray
@@ -154,10 +154,10 @@ foreach ($entry in $RUN.GetEnumerator()) {
         if ($nb_name -eq "08_report.ipynb") {
             Write-Host "    Exporting report to HTML ..." -ForegroundColor DarkGray
             jupyter nbconvert `
-                -to html `
-                -no-input `
-                -output "analysis_report" `
-                -output-dir (Join-Path $ROOT "processed") `
+                --to html `
+                --no-input `
+                --output "analysis_report" `
+                --output-dir (Join-Path $ROOT "processed") `
                 "$nb_path" 2>&1 | ForEach-Object { Write-Host "      $_" -ForegroundColor Gray }
             if ($LASTEXITCODE -eq 0) {
                 Write-Ok "Report exported -> processed/analysis_report.html"

@@ -1,0 +1,6 @@
+variable,sex,mean_delta,ci95_lo,ci95_hi
+RPE delta,Male,-0.604,-1.084,-0.188
+RPE delta,Female,0.262,-0.381,0.857
+RPE delta,Male-Female diff,-0.866,-1.634,-0.14
+VO2/kg delta,Male-Female diff,-2.579,-9.001,3.771
+SmO2 delta,Male-Female diff,-2.579,-22.985,15.623

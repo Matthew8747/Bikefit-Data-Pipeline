@@ -1,15 +1,44 @@
-#rawdata - too big
+# =====================================================================
+# Bikefit-Data-Pipeline .gitignore  (rewritten 26 Nov 2026)
+# Rule: code, configs, docs and GROUP-LEVEL results are committed.
+#       Participant data and rider-level outputs are never committed.
+# =====================================================================
+
+# ---- Raw participant data (confidential; lives on the lab PC / laptop) ----
 cosmed/
 mo-cap/
+mo-cap_v2/
+site-data/
+demo/
+borg/*.xlsx
+*.bson
+*.qtm
+*.c3d
 
-# site-data: keep compressed (.json.gz via LFS), ignore raw uncompressed
-site-data/*.json
-
-# Keep timing TSVs (small, no PII)
-!mo-cap/*.tsv
-
+# ---- Generated outputs: large and/or rider-level ----
 processed/
+processed_rerun/
+processed_rerun_*/
+processed_v2/
+*.npy
+*.zip
 
+# Group-level results ARE tracked (see results/<run>/README.md)
+!results/
+
+# ---- Notebook backups and checkpoints ----
+*.bak
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ---- Pipeline run logs (hold ride dates and source file names) ----
+pipeline_v2/**/*_log*
+pipeline_v2/**/*log.csv
+
+# ---- Local assistant scratch folders ----
+Claude outputs/
+
+# ---- Python ----
 __pycache__/
 *.py[cod]
 *.pyo
@@ -20,14 +49,13 @@ dist/
 build/
 .eggs/
 
-.ipynb_checkpoints/
-*.ipynb_checkpoints
-
+# ---- Environments ----
 .venv/
 venv/
 env/
 .env
 
+# ---- OS / editors ----
 .DS_Store
 Thumbs.db
 desktop.ini

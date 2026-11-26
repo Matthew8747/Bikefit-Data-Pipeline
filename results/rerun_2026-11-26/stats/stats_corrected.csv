@@ -1,0 +1,133 @@
+test,n_a,n_b,stat,p,d,label,modality,variable,n,dz,sex,timepoint_min,session,statistic,p_value,effect_size,p_fdr,sig_fdr,p_bonf,sig_bonf,sig_uncorr,es
+mannwhitney,24.0,27.0,329.5,0.9247903978955448,-0.26096049271022576,age_years,demographics,age_years,,,,,,,,,0.994,ns,1.0,ns,ns,-0.26096049271022576
+mannwhitney,24.0,27.0,52.0,2.970750344565514e-07,-1.9392711733178694,height_cm,demographics,height_cm,,,,,,,,,0.0,*,0.0,*,*,-1.9392711733178694
+mannwhitney,24.0,27.0,119.0,0.00011372862034281753,-1.2471653287432034,weight_kg,demographics,weight_kg,,,,,,,,,0.0024,*,0.015,*,*,-1.2471653287432034
+mannwhitney,24.0,27.0,88.0,8.752561567835035e-06,-1.474389848943962,ftp_w,demographics,ftp_w,,,,,,,,,0.0004,*,0.0012,*,*,-1.474389848943962
+mannwhitney,24.0,27.0,218.0,0.04648963338143447,-0.6347880163070918,w_per_kg,demographics,w_per_kg,,,,,,,,,0.2192,ns,1.0,ns,*,-0.6347880163070918
+mannwhitney,23.0,27.0,319.0,0.8747456616482729,0.3257903867576288,cycling_hrs_week,demographics,cycling_hrs_week,,,,,,,,,0.9622,ns,1.0,ns,ns,0.3257903867576288
+wilcoxon,,,44.0,0.5852745927177241,,RPE 4min,borg,,22.0,-0.19730499226655582,Female,4.0,,,,,0.7649,ns,1.0,ns,ns,-0.19730499226655582
+wilcoxon,,,82.0,0.5961462542272967,,RPE 9min,borg,,22.0,-0.15006253908964653,Female,9.0,,,,,0.7715,ns,1.0,ns,ns,-0.15006253908964653
+wilcoxon,,,97.5,0.7750274539395943,,RPE 14min,borg,,22.0,-0.02712865851803245,Female,14.0,,,,,0.8896,ns,1.0,ns,ns,-0.02712865851803245
+wilcoxon,,,55.5,0.30851158133872325,,RPE 19min,borg,,21.0,0.1769595993241414,Female,19.0,,,,,0.6265,ns,1.0,ns,ns,0.1769595993241414
+wilcoxon,,,40.0,0.004161195506702283,,RPE 4min,borg,,26.0,-0.591983960539404,Male,4.0,,,,,0.0305,*,0.5493,ns,*,-0.591983960539404
+wilcoxon,,,16.0,0.00018135172211113852,,RPE 9min,borg,,26.0,-0.9329781156396959,Male,9.0,,,,,0.0024,*,0.0239,*,*,-0.9329781156396959
+wilcoxon,,,57.0,0.022168668288116068,,RPE 14min,borg,,26.0,-0.44744279445721613,Male,14.0,,,,,0.121,ns,1.0,ns,*,-0.44744279445721613
+wilcoxon,,,36.0,0.015988985246289666,,RPE 19min,borg,,24.0,-0.5290971992393348,Male,19.0,,,,,0.0918,ns,1.0,ns,*,-0.5290971992393348
+mannwhitney,24.0,26.0,239.0,0.15049105453957914,-0.49401731247947034,RPE 19min - session 2,borg,,,,,,2.0,,,,0.4139,ns,1.0,ns,ns,-0.49401731247947034
+mannwhitney,21.0,25.0,309.5,0.29744176195631966,0.2648982465836575,RPE 19min - session 3,borg,,,,,,3.0,,,,0.6265,ns,1.0,ns,ns,0.2648982465836575
+wilcoxon,,,66.0,0.050072669982910156,,last5min_VO2,cosmed,last5min_VO2,22.0,0.47205415982085264,Female,,,,,,0.2193,ns,1.0,ns,ns,0.47205415982085264
+wilcoxon,,,57.0,0.022916316986083984,,last5min_VO2/kg,cosmed,last5min_VO2/kg,22.0,0.5115065130386586,Female,,,,,,0.121,ns,1.0,ns,*,0.5115065130386586
+wilcoxon,,,101.0,0.42448854446411133,,last5min_VE,cosmed,last5min_VE,22.0,0.17037878730826608,Female,,,,,,0.7093,ns,1.0,ns,ns,0.17037878730826608
+wilcoxon,,,64.0,0.042498111724853516,,last5min_RQ,cosmed,last5min_RQ,22.0,-0.451123142001789,Female,,,,,,0.2078,ns,1.0,ns,*,-0.451123142001789
+wilcoxon,,,43.0,0.359130859375,,last5min_VE/VO2,cosmed,last5min_VE/VO2,15.0,0.23884096822539044,Female,,,,,,0.6494,ns,1.0,ns,ns,0.23884096822539044
+wilcoxon,,,37.0,0.3575439453125,,last5min_Fat,cosmed,last5min_Fat,14.0,0.19911469655622313,Female,,,,,,0.6494,ns,1.0,ns,ns,0.19911469655622313
+wilcoxon,,,41.0,0.5015869140625,,last5min_CHO,cosmed,last5min_CHO,14.0,0.2568421261262931,Female,,,,,,0.7351,ns,1.0,ns,ns,0.2568421261262931
+wilcoxon,,,134.0,0.6634435653686523,,last5min_VO2,cosmed,last5min_VO2,24.0,0.016550363603815045,Male,,,,,,0.8185,ns,1.0,ns,ns,0.016550363603815045
+wilcoxon,,,115.0,0.3305051326751709,,last5min_VO2/kg,cosmed,last5min_VO2/kg,24.0,0.22480065128698667,Male,,,,,,0.6494,ns,1.0,ns,ns,0.22480065128698667
+wilcoxon,,,116.0,0.344876766204834,,last5min_VE,cosmed,last5min_VE,24.0,-0.2812619468088737,Male,,,,,,0.6494,ns,1.0,ns,ns,-0.2812619468088737
+wilcoxon,,,122.0,0.4389305114746094,,last5min_RQ,cosmed,last5min_RQ,24.0,0.1531792462310577,Male,,,,,,0.7194,ns,1.0,ns,ns,0.1531792462310577
+wilcoxon,,,86.0,0.32045745849609375,,last5min_VE/VO2,cosmed,last5min_VE/VO2,21.0,-0.1114844485157095,Male,,,,,,0.6409,ns,1.0,ns,ns,-0.1114844485157095
+wilcoxon,,,84.0,0.4523754119873047,,last5min_Fat,cosmed,last5min_Fat,20.0,-0.22760091448093434,Male,,,,,,0.7194,ns,1.0,ns,ns,-0.22760091448093434
+wilcoxon,,,68.0,0.17685317993164062,,last5min_CHO,cosmed,last5min_CHO,20.0,0.3511666797120151,Male,,,,,,0.4669,ns,1.0,ns,ns,0.3511666797120151
+mannwhitney,24.0,26.0,63.0,1.396733860468696e-06,-1.8089656820928774,last5min_VO2,cosmed,last5min_VO2,,,,,2.0,,,,0.0001,*,0.0002,*,*,-1.8089656820928774
+mannwhitney,24.0,26.0,161.0,0.0034726948682809035,-0.937571091655448,last5min_VO2/kg,cosmed,last5min_VO2/kg,,,,,2.0,,,,0.027,*,0.4584,ns,*,-0.937571091655448
+mannwhitney,24.0,26.0,111.0,9.885410451852383e-05,-1.3388070775651812,last5min_VE,cosmed,last5min_VE,,,,,2.0,,,,0.0024,*,0.013,*,*,-1.3388070775651812
+mannwhitney,24.0,26.0,417.0,0.042435698750422426,0.5769973255919635,last5min_RQ,cosmed,last5min_RQ,,,,,2.0,,,,0.2078,ns,1.0,ns,*,0.5769973255919635
+mannwhitney,24.0,26.0,385.0,0.15918042470607296,0.39333891899780166,last5min_VE/VO2,cosmed,last5min_VE/VO2,,,,,2.0,,,,0.4288,ns,1.0,ns,ns,0.39333891899780166
+mannwhitney,22.0,25.0,110.0,0.00045293071670675486,-1.0854769227210626,last5min_Fat,cosmed,last5min_Fat,,,,,2.0,,,,0.0054,*,0.0598,ns,*,-1.0854769227210626
+mannwhitney,22.0,25.0,125.0,0.0014358255923423424,-1.119323209733639,last5min_CHO,cosmed,last5min_CHO,,,,,2.0,,,,0.0135,*,0.1895,ns,*,-1.119323209733639
+mannwhitney,22.0,25.0,96.0,0.0001414421048055677,-1.3139734504390466,last5min_VO2,cosmed,last5min_VO2,,,,,3.0,,,,0.0024,*,0.0187,*,*,-1.3139734504390466
+mannwhitney,22.0,24.0,175.0,0.051641194388212186,-0.5955696018965145,last5min_VO2/kg,cosmed,last5min_VO2/kg,,,,,3.0,,,,0.2193,ns,1.0,ns,ns,-0.5955696018965145
+mannwhitney,22.0,25.0,141.0,0.004424028907042587,-0.9389794796288782,last5min_VE,cosmed,last5min_VE,,,,,3.0,,,,0.0307,*,0.584,ns,*,-0.9389794796288782
+mannwhitney,22.0,25.0,248.0,0.5720860765540072,-0.2201851563752764,last5min_RQ,cosmed,last5min_RQ,,,,,3.0,,,,0.7552,ns,1.0,ns,ns,-0.2201851563752764
+mannwhitney,15.0,21.0,185.0,0.3862929302047611,0.4008340174482397,last5min_VE/VO2,cosmed,last5min_VE/VO2,,,,,3.0,,,,0.6709,ns,1.0,ns,ns,0.4008340174482397
+mannwhitney,15.0,21.0,138.0,0.542086700391179,-0.3942920518019597,last5min_Fat,cosmed,last5min_Fat,,,,,3.0,,,,0.7494,ns,1.0,ns,ns,-0.3942920518019597
+mannwhitney,15.0,21.0,62.0,0.002301379880347921,-1.1405984039911805,last5min_CHO,cosmed,last5min_CHO,,,,,3.0,,,,0.0199,*,0.3038,ns,*,-1.1405984039911805
+wilcoxon,,,120.0,0.8485937118530273,,last5min left lower back,emg,last5min_left_lower_back_emg,22.0,0.07486882519466836,Female,,,,,,0.9493,ns,1.0,ns,ns,0.07486882519466836
+wilcoxon,,,78.0,0.12067747116088867,,last5min left quad outer,emg,last5min_left_quad_outer_emg,22.0,0.2864836846372816,Female,,,,,,0.362,ns,1.0,ns,ns,0.2864836846372816
+wilcoxon,,,90.0,0.24789905548095703,,last5min left hamstring,emg,last5min_left_hamstring_emg,22.0,0.025999068174110556,Female,,,,,,0.5741,ns,1.0,ns,ns,0.025999068174110556
+wilcoxon,,,113.0,0.6788630485534668,,last5min right hamstring,emg,last5min_right_hamstring_emg,22.0,-0.18327533332483908,Female,,,,,,0.8221,ns,1.0,ns,ns,-0.18327533332483908
+wilcoxon,,,124.0,0.9492697715759277,,last5min right calf,emg,last5min_right_calf_emg,22.0,-0.07612929383105647,Female,,,,,,0.994,ns,1.0,ns,ns,-0.07612929383105647
+wilcoxon,,,86.0,0.19821882247924805,,last5min right glute,emg,last5min_right_glute_emg,22.0,-0.24674514002045575,Female,,,,,,0.4937,ns,1.0,ns,ns,-0.24674514002045575
+wilcoxon,,,112.0,0.6556386947631836,,last5min right lat,emg,last5min_right_lat_emg,22.0,0.21770318644588446,Female,,,,,,0.8165,ns,1.0,ns,ns,0.21770318644588446
+wilcoxon,,,106.0,0.5235109329223633,,last5min left quad inner,emg,last5min_left_quad_inner_emg,22.0,0.2152828635010307,Female,,,,,,0.7351,ns,1.0,ns,ns,0.2152828635010307
+wilcoxon,,,125.0,0.9746217727661133,,last5min right quad inner,emg,last5min_right_quad_inner_emg,22.0,-0.034382373757267305,Female,,,,,,0.994,ns,1.0,ns,ns,-0.034382373757267305
+wilcoxon,,,122.0,0.898735523223877,,last5min left shin,emg,last5min_left_shin_emg,22.0,-0.11242090897973765,Female,,,,,,0.9804,ns,1.0,ns,ns,-0.11242090897973765
+wilcoxon,,,106.0,0.5235109329223633,,last5min right shin,emg,last5min_right_shin_emg,22.0,0.0376394658596692,Female,,,,,,0.7351,ns,1.0,ns,ns,0.0376394658596692
+wilcoxon,,,85.0,0.18697643280029297,,last5min right lower back,emg,last5min_right_lower_back_emg,22.0,0.2169865050714231,Female,,,,,,0.4821,ns,1.0,ns,ns,0.2169865050714231
+wilcoxon,,,78.0,0.12067747116088867,,last5min left lat,emg,last5min_left_lat_emg,22.0,0.2533097821824466,Female,,,,,,0.362,ns,1.0,ns,ns,0.2533097821824466
+wilcoxon,,,45.0,0.006649494171142578,,last5min left calf,emg,last5min_left_calf_emg,22.0,-0.5364290788238503,Female,,,,,,0.0423,*,0.8777,ns,*,-0.5364290788238503
+wilcoxon,,,125.0,0.9746217727661133,,last5min right quad outer,emg,last5min_right_quad_outer_emg,22.0,-0.0227472142018983,Female,,,,,,0.994,ns,1.0,ns,ns,-0.0227472142018983
+wilcoxon,,,120.0,0.2634761333465576,,last5min left lower back,emg,last5min_left_lower_back_emg,25.0,0.26578083589979706,Male,,,,,,0.5895,ns,1.0,ns,ns,0.26578083589979706
+wilcoxon,,,149.0,0.7309892177581787,,last5min left quad outer,emg,last5min_left_quad_outer_emg,25.0,-0.04881434522247677,Male,,,,,,0.8615,ns,1.0,ns,ns,-0.04881434522247677
+wilcoxon,,,140.0,0.5601714849472046,,last5min left hamstring,emg,last5min_left_hamstring_emg,25.0,0.0054370553572586754,Male,,,,,,0.7494,ns,1.0,ns,ns,0.0054370553572586754
+wilcoxon,,,145.0,0.6528410911560059,,last5min right hamstring,emg,last5min_right_hamstring_emg,25.0,-0.11945948148272009,Male,,,,,,0.8165,ns,1.0,ns,ns,-0.11945948148272009
+wilcoxon,,,98.0,0.08513903617858887,,last5min right calf,emg,last5min_right_calf_emg,25.0,-0.3931808087386736,Male,,,,,,0.3116,ns,1.0,ns,ns,-0.3931808087386736
+wilcoxon,,,159.0,0.936802864074707,,last5min right glute,emg,last5min_right_glute_emg,25.0,-0.06765335289987855,Male,,,,,,0.994,ns,1.0,ns,ns,-0.06765335289987855
+wilcoxon,,,128.0,0.3665854334831238,,last5min right lat,emg,last5min_right_lat_emg,25.0,-0.08098884917213241,Male,,,,,,0.6539,ns,1.0,ns,ns,-0.08098884917213241
+wilcoxon,,,154.0,0.8325093984603882,,last5min left quad inner,emg,last5min_left_quad_inner_emg,25.0,-0.18839589313051877,Male,,,,,,0.9473,ns,1.0,ns,ns,-0.18839589313051877
+wilcoxon,,,161.0,0.978915274143219,,last5min right quad inner,emg,last5min_right_quad_inner_emg,25.0,-0.06765493779378272,Male,,,,,,0.994,ns,1.0,ns,ns,-0.06765493779378272
+wilcoxon,,,129.0,0.3809836506843567,,last5min left shin,emg,last5min_left_shin_emg,25.0,0.1443926437414289,Male,,,,,,0.6705,ns,1.0,ns,ns,0.1443926437414289
+wilcoxon,,,143.0,0.615043044090271,,last5min right shin,emg,last5min_right_shin_emg,25.0,-0.24556171869508858,Male,,,,,,0.7882,ns,1.0,ns,ns,-0.24556171869508858
+wilcoxon,,,97.0,0.0801958441734314,,last5min right lower back,emg,last5min_right_lower_back_emg,25.0,0.4244243628321276,Male,,,,,,0.3025,ns,1.0,ns,ns,0.4244243628321276
+wilcoxon,,,147.0,0.6915188431739807,,last5min left lat,emg,last5min_left_lat_emg,25.0,0.12211997466152413,Male,,,,,,0.8298,ns,1.0,ns,ns,0.12211997466152413
+wilcoxon,,,64.0,0.0067255496978759766,,last5min left calf,emg,last5min_left_calf_emg,25.0,-0.5695185067644564,Male,,,,,,0.0423,*,0.8878,ns,*,-0.5695185067644564
+wilcoxon,,,136.0,0.49078595638275146,,last5min right quad outer,emg,last5min_right_quad_outer_emg,25.0,0.17399981359278852,Male,,,,,,0.7279,ns,1.0,ns,ns,0.17399981359278852
+wilcoxon,,,77.0,0.48996734619140625,,last5min_left_glute_saturated,moxy,last5min_left_glute_saturated,19.0,0.016533973762291345,Female,,,,,,0.7279,ns,1.0,ns,ns,0.016533973762291345
+wilcoxon,,,32.0,0.216552734375,,last5min_left_calf_saturated,moxy,last5min_left_calf_saturated,14.0,-0.3624999198499244,Female,,,,,,0.5197,ns,1.0,ns,ns,-0.3624999198499244
+wilcoxon,,,99.0,0.8408222198486328,,last5min_right_quad_outer_saturated,moxy,last5min_right_quad_outer_saturated,20.0,0.014944846610029115,Female,,,,,,0.9486,ns,1.0,ns,ns,0.014944846610029115
+wilcoxon,,,106.0,0.5235109329223633,,last5min_right_hamstring_saturated,moxy,last5min_right_hamstring_saturated,22.0,0.1677894470715793,Female,,,,,,0.7351,ns,1.0,ns,ns,0.1677894470715793
+wilcoxon,,,94.0,0.47333431243896484,,last5min_right_calf_saturated,moxy,last5min_right_calf_saturated,21.0,-0.1967880487163989,Female,,,,,,0.7205,ns,1.0,ns,ns,-0.1967880487163989
+wilcoxon,,,66.0,0.08879852294921875,,last5min_left_quad_outer_saturated,moxy,last5min_left_quad_outer_saturated,21.0,0.4359416648692463,Female,,,,,,0.3116,ns,1.0,ns,ns,0.4359416648692463
+wilcoxon,,,87.0,0.5216732025146484,,last5min_left_hamstring_saturated,moxy,last5min_left_hamstring_saturated,20.0,-0.22583731039778737,Female,,,,,,0.7351,ns,1.0,ns,ns,-0.22583731039778737
+wilcoxon,,,67.0,0.09579944610595703,,last5min_right_glute_saturated,moxy,last5min_right_glute_saturated,21.0,0.4594222667783166,Female,,,,,,0.3242,ns,1.0,ns,ns,0.4594222667783166
+wilcoxon,,,125.0,0.9746217727661133,,last5min_left_glute_saturated,moxy,last5min_left_glute_saturated,22.0,-0.06303081540437828,Male,,,,,,0.994,ns,1.0,ns,ns,-0.06303081540437828
+wilcoxon,,,59.0,0.05019187927246094,,last5min_left_calf_saturated,moxy,last5min_left_calf_saturated,21.0,-0.37741551519227623,Male,,,,,,0.2193,ns,1.0,ns,ns,-0.37741551519227623
+wilcoxon,,,86.0,0.11864614486694336,,last5min_right_quad_outer_saturated,moxy,last5min_right_quad_outer_saturated,23.0,0.27158892694140413,Male,,,,,,0.362,ns,1.0,ns,ns,0.27158892694140413
+wilcoxon,,,118.0,0.24106645584106445,,last5min_right_hamstring_saturated,moxy,last5min_right_hamstring_saturated,25.0,0.10750109146364742,Male,,,,,,0.5682,ns,1.0,ns,ns,0.10750109146364742
+wilcoxon,,,105.0,0.12664812803268433,,last5min_right_calf_saturated,moxy,last5min_right_calf_saturated,25.0,-0.22997183638435037,Male,,,,,,0.3715,ns,1.0,ns,ns,-0.22997183638435037
+wilcoxon,,,140.0,0.5601714849472046,,last5min_left_quad_outer_saturated,moxy,last5min_left_quad_outer_saturated,25.0,0.11509204234324293,Male,,,,,,0.7494,ns,1.0,ns,ns,0.11509204234324293
+wilcoxon,,,121.0,0.6220676898956299,,last5min_left_hamstring_saturated,moxy,last5min_left_hamstring_saturated,23.0,-0.2018681462133396,Male,,,,,,0.7895,ns,1.0,ns,ns,-0.2018681462133396
+wilcoxon,,,102.0,0.10731470584869385,,last5min_right_glute_saturated,moxy,last5min_right_glute_saturated,25.0,0.3668727219560914,Male,,,,,,0.3455,ns,1.0,ns,ns,0.3668727219560914
+wilcoxon,,,90.0,0.8595733642578125,,last5min_left_glute_total_hgb,moxy,last5min_left_glute_total_hgb,19.0,-0.13521255151303951,Female,,,,,,0.9535,ns,1.0,ns,ns,-0.13521255151303951
+wilcoxon,,,52.0,1.0,,last5min_left_calf_total_hgb,moxy,last5min_left_calf_total_hgb,14.0,-0.12036909368380755,Female,,,,,,1.0,ns,1.0,ns,ns,-0.12036909368380755
+wilcoxon,,,53.0,0.05316925048828125,,last5min_right_quad_outer_total_hgb,moxy,last5min_right_quad_outer_total_hgb,20.0,-0.40075166785794364,Female,,,,,,0.2193,ns,1.0,ns,ns,-0.40075166785794364
+wilcoxon,,,94.0,0.30530881881713867,,last5min_right_hamstring_total_hgb,moxy,last5min_right_hamstring_total_hgb,22.0,0.2074096242844458,Female,,,,,,0.6265,ns,1.0,ns,ns,0.2074096242844458
+wilcoxon,,,93.0,0.45236778259277344,,last5min_right_calf_total_hgb,moxy,last5min_right_calf_total_hgb,21.0,0.21613823523309558,Female,,,,,,0.7194,ns,1.0,ns,ns,0.21613823523309558
+wilcoxon,,,82.0,0.2572479248046875,,last5min_left_quad_outer_total_hgb,moxy,last5min_left_quad_outer_total_hgb,21.0,0.3118921091214259,Female,,,,,,0.5855,ns,1.0,ns,ns,0.3118921091214259
+wilcoxon,,,93.0,0.6742229461669922,,last5min_left_hamstring_total_hgb,moxy,last5min_left_hamstring_total_hgb,20.0,0.10314036931290844,Female,,,,,,0.8221,ns,1.0,ns,ns,0.10314036931290844
+wilcoxon,,,106.0,0.7592878341674805,,last5min_right_glute_total_hgb,moxy,last5min_right_glute_total_hgb,21.0,-0.19471442879466774,Female,,,,,,0.8792,ns,1.0,ns,ns,-0.19471442879466774
+wilcoxon,,,124.0,0.9492697715759277,,last5min_left_glute_total_hgb,moxy,last5min_left_glute_total_hgb,22.0,0.084903199576099,Male,,,,,,0.994,ns,1.0,ns,ns,0.084903199576099
+wilcoxon,,,98.0,0.5620746612548828,,last5min_left_calf_total_hgb,moxy,last5min_left_calf_total_hgb,21.0,-0.08034339413436355,Male,,,,,,0.7494,ns,1.0,ns,ns,-0.08034339413436355
+wilcoxon,,,125.0,0.7090141773223877,,last5min_right_quad_outer_total_hgb,moxy,last5min_right_quad_outer_total_hgb,23.0,-0.20652340710503153,Male,,,,,,0.8432,ns,1.0,ns,ns,-0.20652340710503153
+wilcoxon,,,102.0,0.10731470584869385,,last5min_right_hamstring_total_hgb,moxy,last5min_right_hamstring_total_hgb,25.0,0.24378424190917314,Male,,,,,,0.3455,ns,1.0,ns,ns,0.24378424190917314
+wilcoxon,,,131.0,0.4107651710510254,,last5min_right_calf_total_hgb,moxy,last5min_right_calf_total_hgb,25.0,0.2399629297249323,Male,,,,,,0.7042,ns,1.0,ns,ns,0.2399629297249323
+wilcoxon,,,162.0,1.0,,last5min_left_quad_outer_total_hgb,moxy,last5min_left_quad_outer_total_hgb,25.0,0.09850726311875128,Male,,,,,,1.0,ns,1.0,ns,ns,0.09850726311875128
+wilcoxon,,,106.0,0.3446848392486572,,last5min_left_hamstring_total_hgb,moxy,last5min_left_hamstring_total_hgb,23.0,0.17619628409489438,Male,,,,,,0.6494,ns,1.0,ns,ns,0.17619628409489438
+wilcoxon,,,122.0,0.2872292995452881,,last5min_right_glute_total_hgb,moxy,last5min_right_glute_total_hgb,25.0,-0.24283593054956965,Male,,,,,,0.6265,ns,1.0,ns,ns,-0.24283593054956965
+wilcoxon,,,103.0,0.46277761459350586,,bike_power,bike,last5min_bike_power,22.0,-0.07480871694416406,Female,,,,,,0.7205,ns,1.0,ns,ns,-0.07480871694416406
+wilcoxon,,,101.0,0.42448854446411133,,bike_cadence,bike,last5min_bike_cadence,22.0,0.2529660530580228,Female,,,,,,0.7093,ns,1.0,ns,ns,0.2529660530580228
+wilcoxon,,,81.0,0.1465167999267578,,heart_rate,bike,last5min_heart_rate,22.0,-0.07932401563652088,Female,,,,,,0.4115,ns,1.0,ns,ns,-0.07932401563652088
+wilcoxon,,,13.0,0.30078125,,pedal_lr_balance,bike,last5min_pedal_lr_balance,9.0,-0.20746964680929464,Female,,,,,,0.6265,ns,1.0,ns,ns,-0.20746964680929464
+wilcoxon,,,138.0,0.35332122445106506,,bike_power,bike,last5min_bike_power,26.0,-0.14879267201963314,Male,,,,,,0.6494,ns,1.0,ns,ns,-0.14879267201963314
+wilcoxon,,,104.0,0.07092106342315674,,bike_cadence,bike,last5min_bike_cadence,26.0,0.38061666176237774,Male,,,,,,0.2837,ns,1.0,ns,ns,0.38061666176237774
+wilcoxon,,,75.0,0.009382545948028564,,heart_rate,bike,last5min_heart_rate,26.0,-0.5728231316310141,Male,,,,,,0.0563,ns,1.0,ns,*,-0.5728231316310141
+wilcoxon,,,29.0,0.4697265625,,pedal_lr_balance,bike,last5min_pedal_lr_balance,12.0,-0.32357386437023555,Male,,,,,,0.7205,ns,1.0,ns,ns,-0.32357386437023555
+wilcoxon,,,11.0,0.203125,,asymmetry_pct,pedal,asymmetry_pct,9.0,0.49618699521764836,Female,,,,,,0.4965,ns,1.0,ns,ns,0.49618699521764836
+wilcoxon,,,16.0,0.0771484375,,asymmetry_pct,pedal,asymmetry_pct,12.0,-0.5190172470965816,Male,,,,,,0.2995,ns,1.0,ns,ns,-0.5190172470965816
+wilcoxon,,,59.0,0.08969497680664062,,right knee,kinematics,right_knee_angle_z,20.0,0.34127585908390823,Female,,,,,,0.3116,ns,1.0,ns,ns,0.34127585908390823
+wilcoxon,,,76.0,0.2942523956298828,,left knee,kinematics,left_knee_angle_z,20.0,0.33765515963320986,Female,,,,,,0.6265,ns,1.0,ns,ns,0.33765515963320986
+wilcoxon,,,84.0,0.4523754119873047,,right hip,kinematics,right_hip_angle_z,20.0,-0.16431620629007695,Female,,,,,,0.7194,ns,1.0,ns,ns,-0.16431620629007695
+wilcoxon,,,96.0,0.7561664581298828,,left hip,kinematics,left_hip_angle_z,20.0,-0.04871141204425114,Female,,,,,,0.8792,ns,1.0,ns,ns,-0.04871141204425114
+wilcoxon,,,65.0,0.14290618896484375,,right ankle,kinematics,right_ankle_angle_z,20.0,-0.39861745117076886,Female,,,,,,0.4101,ns,1.0,ns,ns,-0.39861745117076886
+wilcoxon,,,88.0,0.5458755493164062,,left ankle,kinematics,left_ankle_angle_z,20.0,-0.17517235766702594,Female,,,,,,0.7494,ns,1.0,ns,ns,-0.17517235766702594
+wilcoxon,,,85.0,0.47490501403808594,,thorax,kinematics,thorax_angle_z,20.0,-0.11990819589527468,Female,,,,,,0.7205,ns,1.0,ns,ns,-0.11990819589527468
+wilcoxon,,,103.0,0.956329345703125,,abdomen,kinematics,abdomen_angle_z,20.0,0.021774460680035305,Female,,,,,,0.994,ns,1.0,ns,ns,0.021774460680035305
+wilcoxon,,,36.0,0.00014480948448181152,,right knee,kinematics,right_knee_angle_z,26.0,0.4217964879538683,Male,,,,,,0.0024,*,0.0191,*,*,0.4217964879538683
+wilcoxon,,,60.0,0.0024107694625854492,,left knee,kinematics,left_knee_angle_z,26.0,0.325913412222158,Male,,,,,,0.0199,*,0.3182,ns,*,0.325913412222158
+wilcoxon,,,37.0,0.00016617774963378906,,right hip,kinematics,right_hip_angle_z,26.0,-0.34430690745982756,Male,,,,,,0.0024,*,0.0219,*,*,-0.34430690745982756
+wilcoxon,,,48.0,0.00066414475440979,,left hip,kinematics,left_hip_angle_z,26.0,-0.29296498129229837,Male,,,,,,0.0073,*,0.0877,ns,*,-0.29296498129229837
+wilcoxon,,,50.0,0.0008353888988494873,,right ankle,kinematics,right_ankle_angle_z,26.0,-0.7494126399056621,Male,,,,,,0.0085,*,0.1103,ns,*,-0.7494126399056621
+wilcoxon,,,33.0,9.450316429138184e-05,,left ankle,kinematics,left_ankle_angle_z,26.0,-0.9853826530820786,Male,,,,,,0.0024,*,0.0125,*,*,-0.9853826530820786
+wilcoxon,,,123.0,0.1899040937423706,,thorax,kinematics,thorax_angle_z,26.0,0.32885055100621013,Male,,,,,,0.4821,ns,1.0,ns,ns,0.32885055100621013
+wilcoxon,,,138.0,0.35332122445106506,,abdomen,kinematics,abdomen_angle_z,26.0,0.22340597844424773,Male,,,,,,0.6494,ns,1.0,ns,ns,0.22340597844424773

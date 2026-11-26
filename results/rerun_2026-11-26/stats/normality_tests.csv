@@ -1,0 +1,29 @@
+sex_assigned,session,variable,n,W,p,normal
+Female,2,RPE at 19 min,24,0.929,0.0913,YES
+Female,3,RPE at 19 min,21,0.858,0.0057,NO
+Male,2,RPE at 19 min,26,0.943,0.1593,YES
+Male,3,RPE at 19 min,25,0.968,0.6046,YES
+Female,2,Rf,24,0.923,0.0677,YES
+Female,3,Rf,22,0.973,0.7695,YES
+Male,2,Rf,26,0.97,0.63,YES
+Male,3,Rf,25,0.974,0.7555,YES
+Female,2,VT,24,0.982,0.9337,YES
+Female,3,VT,22,0.942,0.2138,YES
+Male,2,VT,26,0.946,0.1858,YES
+Male,3,VT,25,0.96,0.4184,YES
+Female,2,VE,24,0.973,0.7347,YES
+Female,3,VE,22,0.972,0.7577,YES
+Male,2,VE,26,0.962,0.4264,YES
+Male,3,VE,25,0.975,0.7611,YES
+Female,2,VO2,24,0.931,0.103,YES
+Female,3,VO2,22,0.984,0.965,YES
+Male,2,VO2,26,0.924,0.0561,YES
+Male,3,VO2,25,0.987,0.9809,YES
+Female,2,heart_rate,24,0.758,0.0001,NO
+Female,3,heart_rate,22,0.938,0.1804,YES
+Male,2,heart_rate,27,0.97,0.597,YES
+Male,3,heart_rate,26,0.949,0.216,YES
+Female,2,SmO2,24,0.845,0.0017,NO
+Female,3,SmO2,19,0.892,0.0345,NO
+Male,2,SmO2,26,0.975,0.7419,YES
+Male,3,SmO2,23,0.975,0.8092,YES
